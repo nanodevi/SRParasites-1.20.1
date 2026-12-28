@@ -1,0 +1,7 @@
+beckon_si	rupter;1;1
+beckon_sii	sim_human;0.2;3|sim_cow;0.2;3|sim_sheep;0.2;3|sim_wolf;0.2;3|sim_bigspider;0.2;3|sim_pig;0.2;3|sim_villager;0.2;3|sim_horse;0.2;3|sim_bear;0.2;3|sim_enderman;0.2;3|rupter;0.1;1|carrier_flying;0.3;3
+beckon_siii	pri_summoner;0.2;6|pri_manducater;0.4;6|pri_bolster;0.1;6|pri_reeker;0.4;6|pri_longarms;0.4;6|pri_arachnida;0.4;6|pri_vermin;0.3;6|pri_tozoon;0.3;3|sim_human;0.2;3|sim_cow;0.2;3|sim_sheep;0.2;3|sim_wolf;0.2;3|sim_bigspider;0.2;3|sim_pig;0.2;3|sim_villager;0.2;3|sim_horse;0.2;3|sim_bear;0.2;3|sim_enderman;0.2;3|carrier_heavy;0.2;6|rupter;0.1;1|vigilante;0.2;6|warden;0.2;6|overseer;0.2;6|bomber_light;0.2;6|carrier_flying;0.5;3|pri_yelloweye;0.5;6
+beckon_siv	beckon_si;0.3;3|beckon_sii;0.4;3|beckon_siii;0.3;4
+pri_summoner	rupter;1;1
+ada_summoner	rupter;0.1;1|sim_human;0.3;2|sim_cow;0.3;2|sim_wolf;0.3;2
+overseer	rupter;1;1|grunt;0.5;1

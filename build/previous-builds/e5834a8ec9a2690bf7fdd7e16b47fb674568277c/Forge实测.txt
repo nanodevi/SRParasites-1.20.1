@@ -1,0 +1,66 @@
+[VALIDATE] Title screen reached
+[VALIDATE] Loaded phase=2 points=1237 reload=false
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK kill and assimilation award 7 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify original grass block
+[VALIDATE] OK registered node
+[VALIDATE] OK biome conversion
+[VALIDATE] OK biome reversal
+[VALIDATE] 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[VALIDATE] Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] OK primitive to adapted
+[VALIDATE] OK four moving flesh merged
+[VALIDATE] Screenshot saved
+[VALIDATE] Spawn event matched all 11 phase lists
+[VALIDATE] OK full adaptation against magic
+[VALIDATE] OK unadapted control takes magic damage
+[VALIDATE] OK sentient lance reach
+[VALIDATE] OK living sword recipe
+[VALIDATE] OK stage I beckon spawned rupter
+[VALIDATE] Wild buglins nearby: 9
+[VALIDATE] OK live natural spawn in darkness
+[VALIDATE] PASS integrated test, reload=false
+[VALIDATE] Title screen reached
+[VALIDATE] Loaded phase=2 points=987 reload=true
+[VALIDATE] OK persisted phase and points
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK kill and assimilation award 7 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify original grass block
+[VALIDATE] OK registered node
+[VALIDATE] OK biome conversion
+[VALIDATE] OK biome reversal
+[VALIDATE] 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[VALIDATE] Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] OK primitive to adapted
+[VALIDATE] OK four moving flesh merged
+[VALIDATE] Screenshot saved
+[VALIDATE] Spawn event matched all 11 phase lists
+[VALIDATE] OK full adaptation against magic
+[VALIDATE] OK unadapted control takes magic damage
+[VALIDATE] OK sentient lance reach
+[VALIDATE] OK living sword recipe
+[VALIDATE] OK stage I beckon spawned rupter
+[VALIDATE] Wild buglins nearby: 2
+[VALIDATE] OK live natural spawn in darkness
+[VALIDATE] PASS integrated test, reload=true
+
+Validation.class excluded. Other files identical to the validated JAR entries.
+SHA-256 06380bf1b1446f6dfbfd5fd34ba7c52d08b5ed7d2f319af5448bd86aeeb170ac

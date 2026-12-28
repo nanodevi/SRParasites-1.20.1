@@ -1,0 +1,7 @@
+{
+  "parent": "block/cross",
+  "textures": {
+    "cross": "srparasites:block/web_two"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,101 @@
+﻿注册名,名称,1.9.21 对应类,模型,生命值,护甲,基础伤害,移速,外观来源,飞行任务,追踪距离,范围近战距离,连射发数（原投射物 AI）,行为核对
+srparasites:sim_bigspider,被同化的大蜘蛛,EntityDorpa,ModelDorpa,22.0,3.0,9.0,0.27,原模型适配,否,16.0,0,3,已读取原版参数，行为未逐项验证
+srparasites:sim_squid,被同化的鱿鱼,EntityInfSquid,ModelInfSquid,15.0,5.0,11.0,0.25,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_human,被同化的人类,EntityInfHuman,ModelInfHuman,15.0,5.0,9.0,0.23,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_cow,被同化的牛,EntityInfCow,ModelInfCow,18.0,5.0,7.0,0.25,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_sheep,被同化的羊,EntityInfSheep,ModelInfSheep,13.0,1.3,6.0,0.25,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_wolf,被同化的狼,EntityInfWolf,ModelInfWolf,10.0,0.5,10.5,0.25,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_pig,被同化的猪,EntityInfPig,ModelInfPig,9.0,0.1,3.5,0.25,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_villager,被同化的村民,EntityInfVillager,ModelInfVillager,16.0,5.0,10.0,0.23,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_adventurer,被同化的冒险者,EntityInfPlayer,ModelInfPlayer,15.0,5.0,9.0,0.23,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_horse,被同化的马,EntityInfHorse,ModelInfHorse,24.0,0.5,7.5,0.27,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_bear,被同化的熊,EntityInfBear,ModelInfBear,40.0,5.0,13.0,0.25,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_enderman,被同化的末影人,EntityInfEnderman,ModelInfEnderman,55.0,5.0,11.0,0.25,原模型适配,否,64.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_dragone,被同化的末影龙,EntityInfDragonE,ModelInfDragonE,260.0,25.0,30.0,0.27,原模型适配,是,64.0,6.0,,已读取原版参数，行为未逐项验证
+srparasites:sim_sheephead,行走头颅,EntityInfSheepHead,ModelInfSheepHead,3.9,0,1.8,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_wolfhead,行走头颅,EntityInfWolfHead,ModelInfWolfHead,3.0,0,3.15,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_cowhead,行走头颅,EntityInfCowHead,ModelInfCowHead,5.4,0,2.1,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_pighead,行走头颅,EntityInfPigHead,ModelInfPigHead,2.7,0,1.05,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_villagerhead,行走头颅,EntityInfVillagerHead,ModelInfVillagerHead,4.8,0,3.0,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_horsehead,行走头颅,EntityInfHorseHead,ModelInfHorseHead,7.2,0,2.25,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_humanhead,行走头颅,EntityInfHumanHead,ModelInfHumanHead,4.5,0,2.7,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_endermanhead,行走头颅,EntityInfEndermanHead,ModelInfEndermanHead,16.5,0,3.3,0.4,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_dragonehead,行走头颅,EntityInfDragonEHead,ModelInfDragonEHead,78.0,0,9.0,0.3,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:sim_adventurerhead,行走头颅,EntityInfPlayerHead,ModelInfPlayerHead,4.5,0,2.7,0.3,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_bear,狂化熊,EntityFerBear,ModelFerBear,38.0,8.0,15.0,0.28,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_cow,狂化牛,EntityFerCow,ModelFerCow,38.0,8.0,15.0,0.23,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_enderman,狂化末影人,EntityFerEnderman,ModelFerEnderman,80.0,6.0,21.0,0.33,原模型适配,否,64.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_horse,狂化马,EntityFerHorse,ModelFerHorse,37.0,3.0,16.0,0.2775,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_human,狂化人类,EntityFerHuman,ModelFerHuman,24.0,7.0,15.0,0.26,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_pig,狂化猪,EntityFerPig,ModelFerPig,16.0,8.0,13.0,0.28,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_sheep,狂化羊,EntityFerSheep,ModelFerSheep,21.0,5.0,12.0,0.26,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_villager,狂化村民,EntityFerVillager,ModelFerVillager,27.0,8.0,17.0,0.26,原模型适配,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:fer_wolf,狂化狼,EntityFerWolf,,16.0,4.0,15.0,0.23,借用其他生物外观,否,20.0,0,,已读取原版参数，行为未逐项验证
+srparasites:hi_blaze,被操纵的烈焰人,EntityHiBlaze,,15.0,5.0,9.0,0.23,借用其他生物外观,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:hi_golem,被操纵的铁傀儡,EntityHiGolem,ModelHiGolem,150.0,16.0,40.0,0.2725,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:hi_skeleton,被操纵的骷髅,EntityHiSkeleton,,15.0,5.0,9.0,0.23,借用其他生物外观,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:carrier_heavy,重型母体,EntityRathol,ModelRathol,30.0,5.0,25.0,0.2,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:carrier_light,轻型母体,EntityGothol,ModelGothol,30.0,5.0,25.0,0.2,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:buglin,虫灵,EntityLodo,ModelLodo,7.0,1.5,3.0,0.2,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:carrier_flying,飞行母体,EntityButhol,ModelButhol,20.0,2.5,15.0,0.25,原模型适配,是,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:rupter,裂兽,EntityMudo,ModelMudo,10.0,5.0,5.0,0.3,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:movingflesh,活体肉块,EntityLesh,ModelLesh,15.0,0.0,0.0,0.23,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:worker,工兽,EntityKol,ModelKol,7.0,1.5,3.0,0.3,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:mangler,凶裂兽,EntityNuuh,ModelNuuh,17.0,10.0,9.0,0.37,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:gnat,狂疫蚊,EntityAta,ModelAta,5.0,2.0,5.0,0.34559,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:beckon_si,I 阶召唤柱,EntityVenkrol,ModelVenkrol,25.0,4.0,2.5,0.0,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:beckon_sii,II 阶召唤柱,EntityVenkrolSII,ModelVenkrolSII,60.0,8.0,6.0,0.0,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:beckon_siii,III 阶召唤柱,EntityVenkrolSIII,ModelVenkrolSIII,110.0,16.0,13.0,0.0,原模型适配,否,48.0,0,,已读取原版参数，行为未逐项验证
+srparasites:beckon_siv,IV 阶召唤柱,EntityVenkrolSIV,ModelVenkrolSIV,220.0,25.0,20.0,0.0,原模型适配,否,64.0,0,,已读取原版参数，行为未逐项验证
+srparasites:dispatcherten,调度柱触须,EntityDodT,ModelDodT,10.0,10.0,2,0.0,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:dispatcher_si,I 阶调度柱,EntityDod,ModelDod,33.0,7.0,3.0,0.0,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:dispatcher_sii,II 阶调度柱,EntityDodSII,ModelDodSII,70.0,14.0,7.0,0.0,原模型适配,否,64.0,0,,已读取原版参数，行为未逐项验证
+srparasites:dispatcher_siii,III 阶调度柱,EntityDodSIII,ModelDodSIII,130.0,21.0,14.0,0.0,原模型适配,否,96.0,0,,已读取原版参数，行为未逐项验证
+srparasites:dispatcher_siv,IV 阶调度柱,EntityDodSIV,ModelDodSIV,250.0,28.0,22.0,0.0,原模型适配,否,128.0,0,,已读取原版参数，行为未逐项验证
+srparasites:kyphosis,曲击柱,EntityTonro,ModelTonro,50.0,15.0,15.0,0.0,原模型适配,否,20.0,7.0,,已读取原版参数，行为未逐项验证
+srparasites:sentry,哨戒爪,EntityUnvo,ModelUnvo,30.0,10.0,5.0,0.0,原模型适配,否,32.0,0,3,已读取原版参数，行为未逐项验证
+srparasites:seizer,缠缚触手,EntityNak,ModelNak,15.0,10.0,6.0,0.0,原模型适配,否,6.0,0,,已读取原版参数，行为未逐项验证
+srparasites:worm,侵袭蠕虫,EntityRof,ModelRof,10.0,10.0,2,0.0,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:incompleteform_small,未成形寄生体,EntityInhooS,ModelInhooS,9.0,0.0,8.0,0.12,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:incompleteform_medium,未成形寄生体,EntityInhooM,ModelInhooM,14.0,0.0,11.0,0.15,原模型适配,否,16.0,0,,已读取原版参数，行为未逐项验证
+srparasites:host,缠骨柱,EntityHost,ModelHost,50.0,7.0,10.0,0.12,原模型适配,否,24.0,3.0,,已读取原版参数，行为未逐项验证
+srparasites:hostii,缠骷柱,EntityHostII,ModelHostII,140.0,12.0,18.0,0.12,原模型适配,否,32.0,5.0,,已读取原版参数，行为未逐项验证
+srparasites:heed,警戒兽,EntityHeed,ModelHeed,50.0,9.0,15.0,0.32,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:crux,烬余兽,EntityCrux,ModelCruxA,70.0,9.0,20.0,0.24,原模型适配,否,64.0,3.0,,已读取原版参数，行为未逐项验证
+srparasites:thrall,寄生奴仆,EntityMes,ModelMes,40.0,5.0,13.0,0.4,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_longarms,原始长臂兽,EntityShyco,ModelShyco,45.0,9.0,15.0,0.3,原模型适配,否,24.0,2.5,,已读取原版参数，行为未逐项验证
+srparasites:pri_manducater,原始咀骨兽,EntityHull,ModelHull,30.0,4.0,12.0,0.35,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_reeker,原始毒腥兽,EntityNogla,ModelNogla,40.0,12.0,12.0,0.31234,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_yelloweye,原始黄眸兽,EntityEmana,ModelEmana,30.0,3.5,3.5,0.25,原模型适配,是,24.0,0,1,已读取原版参数，行为未逐项验证
+srparasites:pri_summoner,原始召唤兽,EntityCanra,ModelCanra,40.0,4.0,15.0,0.28,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_bolster,原始协增兽,EntityBano,ModelBano,35.0,4.0,6.0,0.19,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_tozoon,原始潜地兽,EntityWymo,ModelWymo,45.0,9.0,15.0,0.26,原模型适配,否,24.0,3.5,,已读取原版参数，行为未逐项验证
+srparasites:pri_arachnida,原始蛛形兽,EntityRanrac,ModelRanrac,35.0,4.0,15.0,0.33,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_devourer,原始吞噬兽,EntityLum,ModelLum,60.0,4.0,20.0,0.0,原模型适配,否,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:pri_vermin,原始蚊母兽,EntityIki,ModelIki,45.0,0,2,0.25,原模型适配,是,24.0,0,,已读取原版参数，行为未逐项验证
+srparasites:ada_longarms,适应长臂兽,EntityShycoAdapted,ModelShycoAdapted,95.0,16.0,27.0,0.3,原模型适配,否,32.0,4.0,,已读取原版参数，行为未逐项验证
+srparasites:ada_manducater,适应咀骨兽,EntityHullAdapted,ModelHullAdapted,45.0,10.0,24.0,0.35,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:ada_reeker,适应毒腥兽,EntityNoglaAdapted,ModelNoglaAdapted,90.0,27.0,32.0,0.31234,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:ada_yelloweye,适应黄眸兽,EntityEmanaAdapted,ModelEmanaAdapted,55.0,13.5,17.0,0.25,原模型适配,是,32.0,0,2,已读取原版参数，行为未逐项验证
+srparasites:ada_summoner,适应召唤兽,EntityCanraAdapted,ModelCanraAdapted,100.0,14.0,30.0,0.29,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:ada_bolster,适应协增兽,EntityBanoAdapted,ModelBanoAdapted,105.0,19.0,36.0,0.22,原模型适配,否,32.0,5.0,,已读取原版参数，行为未逐项验证
+srparasites:ada_arachnida,适应蛛形兽,EntityRanracAdapted,ModelRanracAdapted,80.0,14.0,30.0,0.33,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:overseer,监察兽,EntityAlafha,ModelAlafha,80.0,20.0,22.0,0.25,原模型适配,是,32.0,0,4,已读取原版参数，行为未逐项验证
+srparasites:vigilante,巡兽,EntityAnged,ModelAnged,70.0,25.0,23.0,0.2,原模型适配,否,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:warden,看守兽,EntityGanro,ModelGanro,80.0,15.0,25.0,0.27,原模型适配,否,32.0,4.0,,已读取原版参数，行为未逐项验证
+srparasites:bomber_light,轻型轰炸兽,EntityOmboo,ModelOmboo,75.0,20.0,2,0.25,原模型适配,是,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:marauder,掠夺兽,EntityEsor,ModelEsor,120.0,20.0,40.0,0.255,原模型适配,否,32.0,5.0,,已读取原版参数，行为未逐项验证
+srparasites:monarch,统御兽 ,EntityOrch,ModelOrch,75.0,10.0,25.0,0.2775,原模型适配,否,32.0,2.0,4,已读取原版参数，行为未逐项验证
+srparasites:grunt,步行兽,EntityFlog,ModelFlog,20.0,7.0,13.0,0.27417,原模型适配,否,32.0,3.0,,已读取原版参数，行为未逐项验证
+srparasites:bomber_heavy,重型轰炸兽,EntityJinjo,ModelJinjo,420.0,15.5,33.0,0.25,原模型适配,是,80.0,0,,已读取原版参数，行为未逐项验证
+srparasites:wraith,幽鬼体,EntityElvia,ModelElvia,310.0,15.5,2,0.25,原模型适配,是,80.0,0,4,已读取原版参数，行为未逐项验证
+srparasites:bogle,怖怪体,EntityLencia,ModelLencia,310.0,15.5,2,0.25,原模型适配,是,80.0,0,3,已读取原版参数，行为未逐项验证
+srparasites:haunter,逐猎兽,EntityPheon,ModelPheon,360.0,15.5,110.0,0.283,原模型适配,是,80.0,5.0,3,已读取原版参数，行为未逐项验证
+srparasites:carrier_colony,聚生载体,EntityVesta,ModelVesta,390.0,15.5,45.0,0.242,原模型适配,否,80.0,0,,已读取原版参数，行为未逐项验证
+srparasites:succor,援助泡,EntityFlam,ModelFlam,85.0,2.0,1.0,0.25,原模型适配,否,80.0,0,,已读取原版参数，行为未逐项验证
+srparasites:seeker,搜寻者,EntitySoo,,80.0,20.0,22.0,0.25,借用其他生物外观,是,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:architect,建筑师,EntityTenn,,80.0,20.0,22.0,0.25,借用其他生物外观,是,32.0,0,,已读取原版参数，行为未逐项验证
+srparasites:anc_dreadnaut,远古惧魔,EntityOronco,ModelOronco,200.0,15.0,2,0.25,原模型适配,是,64.0,0,3,已读取原版参数，行为未逐项验证
+srparasites:anc_overlord,远古君魔,EntityTerla,ModelTerla,250.0,15.0,20.0,0.25,原模型适配,否,64.0,5.0,,已读取原版参数，行为未逐项验证
+srparasites:anc_pod,空投吊舱,EntityDropPod,ModelDropPod,45,5,0,0,原模型适配,否,32,0,,已读取原版参数，行为未逐项验证
+srparasites:anc_dreadnaut_ten,远古惧魔触须,EntityOroncoTen,ModelOroncoTen,50.0,3.75,2,0.0,原模型适配,否,64.0,0,,已读取原版参数，行为未逐项验证

@@ -1,0 +1,100 @@
+sim_bigspider	EntityDorpa	ModelDorpa	textures/entity/monster/dorpa.png	8611072	16711900	1.9	2.1	0.27	22.0	3.0	9.0	0.5	infectedspider.growl	infectedspider.hurt	infectedspider.death		2	infected
+sim_squid	EntityInfSquid	ModelInfSquid	textures/entity/monster/squid.png	8611072	16711900	0.9	0.9	0.25	15.0	5.0	11.0	0.1					307	infected
+sim_human	EntityInfHuman	ModelInfHuman	textures/entity/monster/human.png	8611072	16711900	0.6	1.95	0.23	15.0	5.0	9.0	0.1	infectedhuman.growl	infectedhuman.hurt	infectedhuman.death	assimilated_flesh;80;1;false|lurecomponent2;10;1;true	6	infected
+sim_cow	EntityInfCow	ModelInfCow	textures/entity/monster/cow.png	8611072	16711900	0.9	1.4	0.25	18.0	5.0	7.0	0.4	infectedcow.growl	infectedcow.hurt	infectedcow.death	assimilated_flesh;80;2;false|lurecomponent2;10;1;true	13	infected
+sim_sheep	EntityInfSheep	ModelInfSheep	textures/entity/monster/sheep.png	8611072	16711900	0.9	1.3	0.25	13.0	1.3	6.0	0.3	infectedsheep.growl	infectedsheep.hurt	infectedsheep.death	assimilated_flesh;80;1;false|lurecomponent2;10;1;true	14	infected
+sim_wolf	EntityInfWolf	ModelInfWolf	textures/entity/monster/wolf.png	8611072	16711900	0.6	0.85	0.25	10.0	0.5	10.5	0.2	infectedwolf.growl	infectedwolf.hurt	infectedwolf.death	assimilated_flesh;20;1;false|lurecomponent2;10;1;true	15	infected
+sim_pig	EntityInfPig	ModelInfPig	textures/entity/monster/pig.png	8611072	16711900	0.9	0.9	0.25	9.0	0.1	3.5	0.1	infectedpig.growl	infectedpig.hurt	infectedpig.death	assimilated_flesh;80;2;false|lurecomponent2;10;1;true	26	infected
+sim_villager	EntityInfVillager	ModelInfVillager	textures/entity/monster/villager.png	8611072	16711900	0.6	1.95	0.23	16.0	5.0	10.0	0.2	infectedhuman.growl	infectedhuman.hurt	infectedhuman.death	assimilated_flesh;80;1;false|lurecomponent2;10;1;true	27	infected
+sim_adventurer	EntityInfPlayer	ModelInfPlayer	textures/entity/monster/infplayer.png	8611072	16711900	0.6	1.95	0.23	15.0	5.0	9.0	0.1				assimilated_flesh;40;1;false|lurecomponent2;5;1;true	40	infected
+sim_horse	EntityInfHorse	ModelInfHorse	textures/entity/monster/infhorse.png	8611072	16711900	1.39648	1.6	0.27	24.0	0.5	7.5	0.1	infectedhorse.growl	infectedhorse.hurt	infectedhorse.death	assimilated_flesh;80;2;false|lurecomponent2;10;1;true	44	infected
+sim_bear	EntityInfBear	ModelInfBear	textures/entity/monster/infbear.png	8611072	16711900	1.3	1.4	0.25	40.0	5.0	13.0	0.1	infectedbear.growl	infectedbear.hurt	infectedbear.death	assimilated_flesh;80;1;false|lurecomponent2;10;1;true	49	infected
+sim_enderman	EntityInfEnderman	ModelInfEnderman	textures/entity/monster/infenderman.png	8611072	16711900	0.6	2.9	0.25	55.0	5.0	11.0	0.1	infectedenderman.growl	infectedenderman.hurt	infectedenderman.death		59	infected
+sim_dragone	EntityInfDragonE	ModelInfDragonE	textures/entity/monster/infdragone.png	8611072	16711900	1.9	3.8	0.27	260.0	25.0	30.0	1					64	infected
+sim_sheephead	EntityInfSheepHead	ModelInfSheepHead	textures/entity/monster/sheeph.png	8611072	16711900	0.7	0.7	0.3	3.9	0	1.8	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		22	head
+sim_wolfhead	EntityInfWolfHead	ModelInfWolfHead	textures/entity/monster/wolfh.png	8611072	16711900	0.7	0.6	0.3	3.0	0	3.15	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		21	head
+sim_cowhead	EntityInfCowHead	ModelInfCowHead	textures/entity/monster/cowh.png	8611072	16711900	0.7	0.9	0.3	5.4	0	2.1	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		28	head
+sim_pighead	EntityInfPigHead	ModelInfPigHead	textures/entity/monster/pigh.png	8611072	16711900	0.7	0.9	0.3	2.7	0	1.05	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		31	head
+sim_villagerhead	EntityInfVillagerHead	ModelInfVillagerHead	textures/entity/monster/villagerh.png	8611072	16711900	0.7	0.8	0.3	4.8	0	3.0	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		32	head
+sim_horsehead	EntityInfHorseHead	ModelInfHorseHead	textures/entity/monster/horseh.png	8611072	16711900	0.7	0.9	0.3	7.2	0	2.25	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		45	head
+sim_humanhead	EntityInfHumanHead	ModelInfHumanHead	textures/entity/monster/humanh.png	8611072	16711900	0.7	0.8	0.3	4.5	0	2.7	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		46	head
+sim_endermanhead	EntityInfEndermanHead	ModelInfEndermanHead	textures/entity/monster/endermanh.png	8611072	16711900	0.7	0.9	0.4	16.5	0	3.3	0					69	head
+sim_dragonehead	EntityInfDragonEHead	ModelInfDragonEHead	textures/entity/monster/dragoneh.png	8611072	16711900	1.75	1.95	0.3	78.0	0	9.0	0					70	head
+sim_adventurerhead	EntityInfPlayerHead	ModelInfPlayerHead	textures/entity/monster/playerh.png	8611072	16711900	0.7	0.9	0.3	4.5	0	2.7	0	infectedhead.growl	infectedhead.hurt	infectedhead.death		71	head
+fer_bear	EntityFerBear	ModelFerBear	textures/entity/monster/ferbear.png	8611072	16711900	1.3	1.4	0.28	38.0	8.0	15.0	0.8	infectedbear.growl	infectedbear.hurt	infectedbear.death		306	feral
+fer_cow	EntityFerCow	ModelFerCow	textures/entity/monster/fercow.png	8611072	16711900	0.9	1.4	0.23	38.0	8.0	15.0	0.8	infectedcow.growl	infectedcow.hurt	infectedcow.death		93	feral
+fer_enderman	EntityFerEnderman	ModelFerEnderman	textures/entity/monster/ferenderman.png	8611072	16711900	0.6	2.9	0.33	80.0	6.0	21.0	0.5	infectedenderman.growl	infectedenderman.hurt	infectedenderman.death		94	feral
+fer_horse	EntityFerHorse	ModelFerHorse	textures/entity/monster/ferhorse.png	8611072	16711900	1.39648	1.75	0.2775	37.0	3.0	16.0	0.6	infectedhorse.growl	infectedhorse.hurt	infectedhorse.death		95	feral
+fer_human	EntityFerHuman	ModelFerHuman	textures/entity/monster/ferhuman.png	8611072	16711900	0.6	1.95	0.26	24.0	7.0	15.0	0.3	infectedhuman.growl	infectedhuman.hurt	infectedhuman.death		96	feral
+fer_pig	EntityFerPig	ModelFerPig	textures/entity/monster/ferpig.png	8611072	16711900	0.9	0.9	0.28	16.0	8.0	13.0	0.7	infectedpig.growl	infectedpig.hurt	infectedpig.death		97	feral
+fer_sheep	EntityFerSheep	ModelFerSheep	textures/entity/monster/fersheep.png	8611072	16711900	0.9	1.3	0.26	21.0	5.0	12.0	0.7	infectedsheep.growl	infectedsheep.hurt	infectedsheep.death		98	feral
+fer_villager	EntityFerVillager	ModelFerVillager	textures/entity/monster/fervillager.png	8611072	16711900	0.6	1.95	0.26	27.0	8.0	17.0	0.9	infectedhuman.growl	infectedhuman.hurt	infectedhuman.death		99	feral
+fer_wolf	EntityFerWolf	ModelFerWolf		8611072	16711900	0.6	1.95	0.23	16.0	4.0	15.0	0.4	infectedwolf.growl	infectedwolf.hurt	infectedwolf.death		300	feral
+hi_blaze	EntityHiBlaze	ModelHiBlaze		8611072	16711900	0.6	1.95	0.23	15.0	5.0	9.0	0.1					302	hijacked
+hi_golem	EntityHiGolem	ModelHiGolem	textures/entity/monster/higolem.png	8611072	16711900	1.1	2.7	0.2725	150.0	16.0	40.0	0.8	higolem.growl	higolem.hurt	higolem.death		301	hijacked
+hi_skeleton	EntityHiSkeleton	ModelHiSkeleton		8611072	16711900	0.6	1.95	0.23	15.0	5.0	9.0	0.1					303	hijacked
+carrier_heavy	EntityRathol	ModelRathol	textures/entity/monster/rathol.png	3224855	3224855	1.3	3.1	0.2	30.0	5.0	25.0	0.95	carrier.growl	carrier.hurt	carrier.death		3	inborn
+carrier_light	EntityGothol	ModelGothol	textures/entity/monster/gothol.png	3224855	3224855	0.85	2.3	0.2	30.0	5.0	25.0	0.95	carrier.growl	carrier.hurt	carrier.death		304	inborn
+buglin	EntityLodo	ModelLodo	textures/entity/monster/lodo.png	3224855	3224855	0.5	0.3	0.2	7.0	1.5	3.0	0.05	lodo.growl	lodo.hurt	lodo.death		5	inborn
+carrier_flying	EntityButhol	ModelButhol	textures/entity/monster/buthol.png	3224855	3224855	1.4	2.4	0.25	20.0	2.5	15.0	0.15	carrier.growl	carrier.hurt	carrier.death		11	inborn
+rupter	EntityMudo	ModelMudo	textures/entity/monster/mudo.png	3224855	3224855	0.85	1.0	0.3	10.0	5.0	5.0	0.2	mudo.growl	mudo.hurt	mudo.death	lurecomponent1;70;2;true	12	inborn
+movingflesh	EntityLesh	ModelLesh	textures/entity/monster/lesh.png	3224855	3224855	0.7	0.5	0.23	15.0	0.0	0.0	0.0	flesh.growl	flesh.hurt	flesh.death		23	crude
+worker	EntityKol	ModelKol	textures/entity/monster/mudo.png	3224855	3224855	0.85	1.0	0.3	7.0	1.5	3.0	0.05	lodo.growl	lodo.hurt	lodo.death		36	inborn
+mangler	EntityNuuh	ModelNuuh	textures/entity/monster/nuuh.png	3224855	3224855	1.0	1.0	0.37	17.0	10.0	9.0	0.6				lurecomponent1;60;2;true	76	inborn
+gnat	EntityAta	ModelAta	textures/entity/monster/gnat.png	3224855	3224855	0.85	1.0	0.34559	5.0	2.0	5.0	0.6					91	inborn
+beckon_si	EntityVenkrol	ModelVenkrol	textures/entity/monster/venkrol.png	3224855	3224855	0.5	1.5	0.0	25.0	4.0	2.5	1	venkrolsi.growl	venkrolsi.hurt	venkrolsi.death	beckon_drop;20;3;true	16	nexus
+beckon_sii	EntityVenkrolSII	ModelVenkrolSII	textures/entity/monster/venkrolsii.png	3224855	3224855	0.6	2.8	0.0	60.0	8.0	6.0	1	venkrolsii.growl	venkrolsii.hurt	venkrolsii.death	beckon_drop;60;7;true	18	nexus
+beckon_siii	EntityVenkrolSIII	ModelVenkrolSIII	textures/entity/monster/venkrolsiii.png	3224855	3224855	0.7	5.1	0.0	110.0	16.0	13.0	1	venkrolsiii.growl	venkrolsiii.hurt	venkrolsiii.death	beckon_drop;80;10;true	19	nexus
+beckon_siv	EntityVenkrolSIV	ModelVenkrolSIV	textures/entity/monster/venkrolsiv.png	3224855	3224855	0.8	6.9	0.0	220.0	25.0	20.0	1				beckon_drop;90;30;true	41	nexus
+dispatcherten	EntityDodT	ModelDodT	textures/entity/monster/dodt.png	3224855	3224855	0.7	2.5	0.0	10.0	10.0	2	1					74	deterrent
+dispatcher_si	EntityDod	ModelDod	textures/entity/monster/dod.png	3224855	3224855	2.7	2.5	0.0	33.0	7.0	3.0	1				dispatcher_drop;20;7;true	73	nexus
+dispatcher_sii	EntityDodSII	ModelDodSII	textures/entity/monster/dodsii.png	3224855	3224855	3.2	3.6	0.0	70.0	14.0	7.0	1				dispatcher_drop;65;15;true	77	nexus
+dispatcher_siii	EntityDodSIII	ModelDodSIII	textures/entity/monster/dodsiii.png	3224855	3224855	3.9	4.8	0.0	130.0	21.0	14.0	1				dispatcher_drop;90;30;true	78	nexus
+dispatcher_siv	EntityDodSIV	ModelDodSIV	textures/entity/monster/dodsiv.png	3224855	3224855	4.7	5.5	0.0	250.0	28.0	22.0	1				dispatcher_drop;100;70;true	79	nexus
+kyphosis	EntityTonro	ModelTonro	textures/entity/monster/tonro.png	3224855	3224855	0.7	4.5	0.0	50.0	15.0	15.0	1					29	deterrent
+sentry	EntityUnvo	ModelUnvo	textures/entity/monster/unvo.png	3224855	3224855	0.7	4.1	0.0	30.0	10.0	5.0	1	unvo.growl	unvo.hurt	unvo.death		30	deterrent
+seizer	EntityNak	ModelNak	textures/entity/monster/nak.png	3224855	3224855	0.7	2.5	0.0	15.0	10.0	6.0	1					72	deterrent
+worm	EntityRof	ModelRof	textures/entity/monster/rof.png	3224855	3224855	1.5	4.6	0.0	10.0	10.0	2	1					308	deterrent
+incompleteform_small	EntityInhooS	ModelInhooS	textures/entity/monster/inhoos.png	8611072	16711900	0.6	0.85	0.12	9.0	0.0	8.0	0.0					39	crude
+incompleteform_medium	EntityInhooM	ModelInhooM	textures/entity/monster/inhoom.png	8611072	16711900	0.6	1.95	0.15	14.0	0.0	11.0	0.3					43	crude
+host	EntityHost	ModelHost	textures/entity/monster/host.png	8611072	16711900	0.9	0.25	0.12	50.0	7.0	10.0	1	host.growl	host.hurt	host.death	assimilated_flesh;80;7;false|lurecomponent2;10;4;true	48	crude
+hostii	EntityHostII	ModelHostII	textures/entity/monster/hostii.png	8611072	16711900	1.5	0.25	0.12	140.0	12.0	18.0	1		host.hurt	host.death		75	crude
+heed	EntityHeed	ModelHeed	textures/entity/monster/heed.png	8350208	4210752	0.9	1.9	0.32	50.0	9.0	15.0	0.7					63	crude
+crux	EntityCrux	ModelCruxA	textures/entity/monster/cruxa.png	8339200	11992832	1.13333	3.3	0.24	70.0	9.0	20.0	1					62	crude
+thrall	EntityMes	ModelMes	textures/entity/monster/mes.png	8339200	11992832	0.8	3.05	0.4	40.0	5.0	13.0	0.1				assimilated_flesh;80;1;false|lurecomponent3;10;1;true|bone;10;1;true	80	crude
+pri_longarms	EntityShyco	ModelShyco	textures/entity/monster/shyco.png	8350208	4210752	0.6	3.2	0.3	45.0	9.0	15.0	0.7	shyco.growl	shyco.hurt	shyco.death	lurecomponent3;60;2;false|ada_longarms_drop;40;2;true|bone;10;1;true	1	primitive
+pri_manducater	EntityHull	ModelHull	textures/entity/monster/hull.png	8350208	4210752	1.3	1.2	0.35	30.0	4.0	12.0	0.5	hull.growl	hull.hurt	hull.death	lurecomponent3;40;2;false|ada_manducater_drop;40;1;false|bone;10;1;true	7	primitive
+pri_reeker	EntityNogla	ModelNogla	textures/entity/monster/nogla.png	8350208	4210752	0.9	2.6	0.31234	40.0	12.0	12.0	0.6	nogla.growl	nogla.hurt	nogla.death	lurecomponent3;40;2;false|ada_reeker_drop;40;1;false|bone;10;1;true	10	primitive
+pri_yelloweye	EntityEmana	ModelEmana	textures/entity/monster/emana.png	8350208	4210752	0.4	1.5	0.25	30.0	3.5	3.5	0.2	emana.growl	emana.hurt	emana.death	lurecomponent3;60;2;false|ada_yelloweye_drop;40;1;true|bone;4;1;true	4	primitive
+pri_summoner	EntityCanra	ModelCanra	textures/entity/monster/canra.png	8350208	4210752	1.2	1.8	0.28	40.0	4.0	15.0	0.5	canra.growl	canra.hurt	canra.death	lurecomponent3;60;2;false|ada_summoner_drop;40;1;false|bone;10;1;true	8	primitive
+pri_bolster	EntityBano	ModelBano	textures/entity/monster/bano.png	8350208	4210752	0.9	2.9	0.19	35.0	4.0	6.0	0.35	zetmo.growl	zetmo.hurt	zetmo.death	lurecomponent3;40;2;false|ada_bolster_drop;40;1;true|bone;10;1;true	17	primitive
+pri_tozoon	EntityWymo	ModelWymo	textures/entity/monster/wymo.png	8350208	4210752	0.9	0.25	0.26	45.0	9.0	15.0	0.7				lurecomponent3;60;2;false|ada_longarms_drop;40;2;true|bone;10;1;true	37	primitive
+pri_arachnida	EntityRanrac	ModelRanrac	textures/entity/monster/ranrac.png	8350208	4210752	0.9	2.7	0.33	35.0	4.0	15.0	0.8				lurecomponent3;40;1;false|ada_arachnida_drop;40;2;true|bone;10;1;true	38	primitive
+pri_devourer	EntityLum	ModelLum	textures/entity/monster/lum.png	8350208	4210752	1.3	1.8	0.0	60.0	4.0	20.0	1	lum.growl	lum.hurt	lum.death	ada_devourer_drop;40;2;true|lurecomponent3;40;2;false|bone;10;1;true	66	primitive
+pri_vermin	EntityIki	ModelIki	textures/entity/monster/vermin.png	8350208	4210752	1.1	1.4	0.25	45.0	0	2	0	iki.growl	iki.hurt	iki.death		92	primitive
+ada_longarms	EntityShycoAdapted	ModelShycoAdapted	textures/entity/monster/shycoa.png	8339200	11992832	0.901	3.5	0.3	95.0	16.0	27.0	1	ashyco.growl	ashyco.hurt	ashyco.death	ada_longarms_drop;60;2;true|lurecomponent4;80;1;false|bone;20;2;true	51	adapted
+ada_manducater	EntityHullAdapted	ModelHullAdapted	textures/entity/monster/hulla.png	8339200	11992832	1.4	2.2	0.35	45.0	10.0	24.0	1	ahull.growl	ahull.hurt	ahull.death	ada_manducater_drop;60;1;false|lurecomponent4;80;1;false|bone;20;2;true	52	adapted
+ada_reeker	EntityNoglaAdapted	ModelNoglaAdapted	textures/entity/monster/noglaa.png	8339200	11992832	1.3	3.3	0.31234	90.0	27.0	32.0	1	anogla.growl	anogla.hurt	anogla.death	ada_reeker_drop;60;3;false|lurecomponent4;80;1;false|bone;20;2;true	54	adapted
+ada_yelloweye	EntityEmanaAdapted	ModelEmanaAdapted	textures/entity/monster/emanaa.png	8339200	11992832	1.3	2.9	0.25	55.0	13.5	17.0	0.6	aemana.growl	aemana.hurt	aemana.death	ada_yelloweye_drop;80;1;true|lurecomponent4;80;1;false|bone;20;1;true	55	adapted
+ada_summoner	EntityCanraAdapted	ModelCanraAdapted	textures/entity/monster/canraa.png	8339200	11992832	1.3	3.3	0.29	100.0	14.0	30.0	1	acanra.growl	acanra.hurt	acanra.death	ada_summoner_drop;80;1;false|lurecomponent4;60;1;false|bone;20;2;true	53	adapted
+ada_bolster	EntityBanoAdapted	ModelBanoAdapted	textures/entity/monster/banoa.png	8339200	11992832	1.3	3.8	0.22	105.0	19.0	36.0	1	azetmo.growl	azetmo.hurt	azetmo.death	lurecomponent4;60;3;false|ada_bolster_drop;80;1;true|bone;20;3;true	56	adapted
+ada_arachnida	EntityRanracAdapted	ModelRanracAdapted	textures/entity/monster/ranraca.png	8339200	11992832	1.901	2.85	0.33	80.0	14.0	30.0	1	aranrac.growl	aranrac.hurt	aranrac.death	lurecomponent4;60;3;false|ada_arachnida_drop;80;3;true|bone;20;2;true	58	adapted
+overseer	EntityAlafha	ModelAlafha	textures/entity/monster/alafha.png	8611072	16711900	1.9	2.6	0.25	80.0	20.0	22.0	0.4	alafha.growl	alafha.hurt	alafha.death	lurecomponent5;80;1;false	9	pure
+vigilante	EntityAnged	ModelAnged	textures/entity/monster/anged.png	3224855	3224855	1.6	3.1	0.2	70.0	25.0	23.0	1	anged.growl	anged.hurt	anged.death	lurecomponent5;80;1;false	25	pure
+warden	EntityGanro	ModelGanro	textures/entity/monster/ganro.png	3224855	3224855	0.901	4.2	0.27	80.0	15.0	25.0	1	ganro.growl	ganro.hurt	ganro.death	lurecomponent5;80;1;false	33	pure
+bomber_light	EntityOmboo	ModelOmboo	textures/entity/monster/omboo.png	3224855	3224855	1.7	2.4	0.25	75.0	20.0	2	0.15				lurecomponent5;80;1;false	47	pure
+marauder	EntityEsor	ModelEsor	textures/entity/monster/esor.png	3224855	3224855	0.901	4.2	0.255	120.0	20.0	40.0	1	esor.growl	esor.hurt	esor.death	lurecomponent5;80;1;false	50	pure
+monarch	EntityOrch	ModelOrch	textures/entity/monster/orch.png	3224855	3224855	1.901	4.1	0.2775	75.0	10.0	25.0	1	monarch.growl	monarch.hurt	monarch.death		84	pure
+grunt	EntityFlog	ModelFlog	textures/entity/monster/flog.png	3224855	3224855	0.7666	1.95	0.27417	20.0	7.0	13.0	0.4				lurecomponent5;70;1;false	60	pure
+bomber_heavy	EntityJinjo	ModelJinjo	textures/entity/monster/jinjo.png	3224855	3224855	3.7	4.4	0.25	420.0	15.5	33.0	0.15				lurecomponent5;80;1;false	65	preeminent
+wraith	EntityElvia	ModelElvia	textures/entity/monster/elvia.png	3224855	3224855	4.0	4.0	0.25	310.0	15.5	2	1	elvia.growl	elvia.hurt	elvia.death	lurecomponent5;80;1;false	85	preeminent
+bogle	EntityLencia	ModelLencia	textures/entity/monster/lencia.png	3224855	3224855	4.0	4.0	0.25	310.0	15.5	2	1	lencia.growl	lencia.hurt	lencia.death	lurecomponent5;70;1;false	86	preeminent
+haunter	EntityPheon	ModelPheon	textures/entity/monster/pheon.png	3224855	3224855	2.0	3.6	0.283	360.0	15.5	110.0	1				lurecomponent5;80;1;false	87	preeminent
+carrier_colony	EntityVesta	ModelVesta	textures/entity/monster/vesta.png	3224855	3224855	1.75	3.6	0.242	390.0	15.5	45.0	1				lurecomponent5;80;1;false	88	preeminent
+succor	EntityFlam	ModelFlam	textures/entity/monster/flam.png	3224855	3224855	1.2	1.2	0.25	85.0	2.0	1.0	1					89	preeminent
+seeker	EntitySoo	ModelSoo		3224855	3224855	1.9	2.6	0.25	80.0	20.0	22.0	0.4	alafha.growl	alafha.hurt	alafha.death	lurecomponent5;80;1;false	82	preeminent
+architect	EntityTenn	ModelTenn		3224855	3224855	1.9	2.6	0.25	80.0	20.0	22.0	0.4	alafha.growl	alafha.hurt	alafha.death		90	preeminent
+anc_dreadnaut	EntityOronco	ModelOronco	textures/entity/monster/oronco.png	4272252	4272252	4.0	4.0	0.25	200.0	15.0	2	1	oronco.growl	oronco.hurt	oronco.death		24	ancient
+anc_overlord	EntityTerla	ModelTerla	textures/entity/monster/terla.png	4272252	4272252	2.4	2.9	0.25	250.0	15.0	20.0	1	terla.growl	terla.hurt	terla.death		20	ancient
+anc_pod	EntityDropPod	ModelDropPod	textures/entity/monster/ancientpod.png	4272252	4272252	1.0	2.0	0	45	5	0	1	oronco.growl	oronco.hurt	oronco.death		34	projectile
+anc_dreadnaut_ten	EntityOroncoTen	ModelOroncoTen	textures/entity/monster/oroncoten0.png	4272252	4272252	1.0	0.7	0.0	50.0	3.75	2	1	oronco.growl	oronco.hurt	oronco.death		35	ancient

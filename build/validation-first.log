@@ -1,0 +1,119 @@
+2026-12-28 15:09:20,287 main WARN Advanced terminal features are not available in this environment
+[15:09:20] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--username, SRPTest, --version, SRParasites-1.20.1-Forge, --gameDir, C:\Users\Y\Desktop\mc\build\client, --assetsDir, D:\file\game\PCL 正式版 2.12.8.2\.minecraft\assets, --assetIndex, 5, --uuid, 00000000000000000000000000000121, --accessToken, ❄❄❄❄❄❄❄❄, --clientId, , --xuid, , --userType, legacy, --versionType, release, --launchTarget, forgeclient, --fml.forgeVersion, 47.4.16, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412, --width, 900, --height, 520]
+[15:09:20] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.18 by Microsoft; OS Windows 11 arch amd64 version 10.0
+[15:09:20] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[15:09:20] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[15:09:21] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[15:09:21] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: AMD Radeon RX 7800 XT GL version 4.6.0 Core Profile Context 26.12.1.261207, ATI Technologies Inc.
+[15:09:21] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/D:/file/game/PCL%20正式版%202.12.8.2/.minecraft/libraries/org/spongepowered/mixin/0.8.5/mixin-0.8.5.jar%23136!/ Service=ModLauncher Env=CLIENT
+[15:09:22] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file D:\file\game\PCL 正式版 2.12.8.2\.minecraft\libraries\net\minecraftforge\fmlcore\1.20.1-47.4.16\fmlcore-1.20.1-47.4.16.jar is missing mods.toml file
+[15:09:22] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file D:\file\game\PCL 正式版 2.12.8.2\.minecraft\libraries\net\minecraftforge\javafmllanguage\1.20.1-47.4.16\javafmllanguage-1.20.1-47.4.16.jar is missing mods.toml file
+[15:09:22] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file D:\file\game\PCL 正式版 2.12.8.2\.minecraft\libraries\net\minecraftforge\lowcodelanguage\1.20.1-47.4.16\lowcodelanguage-1.20.1-47.4.16.jar is missing mods.toml file
+[15:09:22] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file D:\file\game\PCL 正式版 2.12.8.2\.minecraft\libraries\net\minecraftforge\mclanguage\1.20.1-47.4.16\mclanguage-1.20.1-47.4.16.jar is missing mods.toml file
+[15:09:22] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[15:09:28] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclient' with arguments [--version, SRParasites-1.20.1-Forge, --gameDir, C:\Users\Y\Desktop\mc\build\client, --assetsDir, D:\file\game\PCL 正式版 2.12.8.2\.minecraft\assets, --uuid, 00000000000000000000000000000121, --username, SRPTest, --assetIndex, 5, --accessToken, ❄❄❄❄❄❄❄❄, --clientId, , --xuid, , --userType, legacy, --versionType, release, --width, 900, --height, 520]
+[15:09:33] [Datafixer Bootstrap/INFO] [mojang/DataFixerBuilder]: 188 Datafixer optimizations took 100 milliseconds
+[15:09:35] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/D:/file/game/PCL%20正式版%202.12.8.2/.minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23144!/assets/.mcassetsroot' uses unexpected schema
+[15:09:35] [Render thread/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/D:/file/game/PCL%20正式版%202.12.8.2/.minecraft/libraries/net/minecraft/client/1.20.1-20230612.114412/client-1.20.1-20230612.114412-srg.jar%23144!/data/.mcassetsroot' uses unexpected schema
+[15:09:35] [Render thread/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[15:09:35] [Render thread/INFO] [minecraft/Minecraft]: Setting user: SRPTest
+[15:09:35] [Render thread/INFO] [minecraft/Minecraft]: Backend library: LWJGL version 3.3.1 build 7
+[15:09:35] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.16, for MC 1.20.1 with MCP 20230612.114412
+[15:09:35] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.16 Initialized
+[15:09:36] [Render thread/INFO] [minecraft/ReloadableResourceManager]: Reloading ResourceManager: vanilla, mod_resources
+[15:09:37] [Worker-Main-1/INFO] [minecraft/UnihexProvider]: Found unifont_all_no_pua-15.0.06.hex, loading
+[15:09:37] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[15:09:38] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: OUTDATED Current: 47.4.16 Target: 47.4.32
+[15:09:39] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:item.goat_horn.play
+[15:09:39] [Render thread/WARN] [minecraft/SoundEngine]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[15:09:39] [Render thread/INFO] [mojang/Library]: OpenAL initialized on device OpenAL Soft on 耳机 (Realtek USB Audio)
+[15:09:39] [Render thread/INFO] [minecraft/SoundEngine]: Sound engine started
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[15:09:39] [Render thread/WARN] [minecraft/ShaderInstance]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x256x0 minecraft:textures/atlas/paintings.png-atlas
+[15:09:39] [Render thread/INFO] [minecraft/TextureAtlas]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[15:09:40] [Realms Notification Availability checker #1/INFO] [mojang/RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[VALIDATE] Title screen reached
+[15:09:42] [Render thread/INFO] [minecraft/RecipeManager]: Loaded 7 recipes
+[15:09:42] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
+[15:09:42] [Server thread/INFO] [minecraft/IntegratedServer]: Starting integrated minecraft server version 1.20.1
+[15:09:42] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file C:\Users\Y\Desktop\mc\build\client\saves\SRPValidation\serverconfig\forge-server.toml is not correct. Correcting
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[15:09:42] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[15:09:45] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[15:09:45] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[15:09:45] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[15:09:46] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：0%
+[15:09:46] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：1%
+[15:09:47] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：4%
+[15:09:47] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：8%
+[15:09:48] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：13%
+[15:09:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：15%
+[15:09:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：15%
+[15:09:49] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：31%
+[15:09:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：38%
+[15:09:50] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：47%
+[15:09:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：55%
+[15:09:51] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：62%
+[15:09:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：68%
+[15:09:52] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：76%
+[15:09:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：84%
+[15:09:53] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: 准备生成区域中：92%
+[15:09:54] [Render thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 8849 ms
+[15:09:54] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[15:09:54] [Server thread/INFO] [minecraft/IntegratedServer]: Changing view distance to 4, from 10
+[15:09:54] [Server thread/INFO] [minecraft/IntegratedServer]: Changing simulation distance to 5, from 0
+[15:09:54] [Render thread/WARN] [io.ne.ut.in.SystemPropertyUtil/]: Unable to parse the boolean system property 'java.net.preferIPv6Addresses':system - using the default value: false
+[15:09:56] [Netty Local Client IO #0/INFO] [ne.mi.ne.NetworkHooks/]: Connected to a modded server.
+[15:09:56] [Server thread/INFO] [minecraft/PlayerList]: SRPTest[local:E:84fd94c0] logged in with entity id 215 at (-8.5, 72.0, -5.5)
+[15:09:56] [Server thread/INFO] [minecraft/MinecraftServer]: SRPTest加入了游戏
+[15:09:56] [Render thread/INFO] [minecraft/AdvancementList]: Loaded 2 advancements
+[VALIDATE] Loaded phase=0 points=0 reload=false
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK kill and assimilation award 7 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify infested block
+[VALIDATE] 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[15:09:57] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] 进化阶段已变为 1，进化点数 402
+[VALIDATE] Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] Screenshot saved
+[VALIDATE] PASS integrated test, reload=false
+[15:10:06] [Render thread/INFO] [minecraft/Minecraft]: Stopping!
+[15:10:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: SRPTest lost connection: 连接中断
+[15:10:06] [Server thread/INFO] [minecraft/MinecraftServer]: SRPTest退出了游戏
+[15:10:06] [Server thread/INFO] [minecraft/ServerGamePacketListenerImpl]: Stopping singleplayer server as player logged out
+[15:10:06] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:10:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[15:10:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[15:10:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SRPValidation]'/minecraft:overworld
+[15:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SRPValidation]'/minecraft:the_nether
+[15:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[SRPValidation]'/minecraft:the_end
+[15:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (SRPValidation): All chunks are saved
+[15:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:10:07] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved

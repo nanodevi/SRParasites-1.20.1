@@ -1,0 +1,228 @@
+[VALIDATE] Test JAR SHA-256 fa67a8fbf952335c75ae2aebc80d031ac96f978dce0e4717c1f436e489fdeabb world=new
+[VALIDATE] Title screen reached
+[VALIDATE] Loaded phase=0 points=0 reload=false
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK rupter kill earns 1 EP without double-counting infection
+[VALIDATE] OK COTH I advances to II
+[VALIDATE] OK COTH aura spreads to adjacent sheep
+[VALIDATE] OK COTH II advances to III and awards 6 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify original grass block
+[VALIDATE] OK registered node
+[VALIDATE] OK biome conversion
+[VALIDATE] OK biome reversal
+[VALIDATE] OK 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[VALIDATE] OK Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK cyst screen texture and client slots
+[VALIDATE] OK 12 original potions, 48 localized bottle and tipped arrow variants
+[VALIDATE] OK six paired models hide each side independently and reset between renders
+[VALIDATE] OK dispatcher IV head layer and dragon wing/head geometry
+[VALIDATE] OK 17 auxiliary model variants and 12 projectile sprites
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] OK primitive to adapted
+[VALIDATE] OK evolved longarms exposes two pickable Forge parts
+[VALIDATE] OK four moving flesh merged
+[VALIDATE] OK rupter tunnel cost enforced
+[VALIDATE] OK rupter spends 5 kills to place tunnel
+[VALIDATE] OK randomly ticking tunnel without collision
+[VALIDATE] OK tunnel hatches one burrowing buglin
+[VALIDATE] OK buglin emerges in 50 ticks
+[VALIDATE] OK tunnel restriction uses original spawn phase
+[VALIDATE] OK 14 original flight goals
+[VALIDATE] OK adapted health and melee include base stats
+[VALIDATE] OK single release carrier_heavy (14)
+[VALIDATE] OK single release carrier_light (6)
+[VALIDATE] OK single release carrier_flying (5)
+[VALIDATE] OK viral carrier skips brood
+[VALIDATE] OK burning carrier death bypasses fuse
+[VALIDATE] OK lethal damage triggers delayed release
+[VALIDATE] OK adapted manducater cloak
+[VALIDATE] OK cloaked strike doubles damage and reveals
+[VALIDATE] OK incoming damage breaks cloak
+[VALIDATE] OK longarms sweep hits both cows and spares parasite
+[VALIDATE] OK traveling shockwave hits distant target and terminates
+[VALIDATE] OK yelloweye three spines then grenade
+[VALIDATE] OK ancient dreadnaut drops five pods in one salvo
+[VALIDATE] OK grounded pod releases one parasite
+[VALIDATE] OK phase 6 directly converts cow to feral
+[VALIDATE] OK phase 9 halves ordinary healing
+[VALIDATE] OK phase 10 stats increase once at birth
+[VALIDATE] OK foster strengthens existing resistance
+[VALIDATE] OK parasite status immunities
+[VALIDATE] OK living weapon counts a parasite kill
+[VALIDATE] OK living weapon yields sentient drop over threshold
+[VALIDATE] OK stacked viral amplifier
+[VALIDATE] OK viral II doubles incoming damage
+[VALIDATE] OK prey effect creates one following scent
+[VALIDATE] OK mobGriefing false prevents breach
+[VALIDATE] OK breach takes dirt and leaves chest intact
+[VALIDATE] OK breach cargo lands in 40-slot active cyst
+[VALIDATE] OK cyst inventory and delay persist through NBT
+[VALIDATE] OK 40 cyst slots plus 36 player slots
+[VALIDATE] OK digest delay protects initial contents
+[VALIDATE] OK digesting one item grants 2 EP
+[VALIDATE] OK empty active cyst becomes dormant
+[VALIDATE] OK nidus converts collected kills to points at phase 0
+[VALIDATE] OK nidus creates stage I dispatcher at phase 3
+[VALIDATE] OK toxic web damages then disappears on random tick
+[VALIDATE] OK rupter leaps at a distant target
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_longarms
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_reeker
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_summoner
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_bolster
+[VALIDATE] OK paired hitboxes, two cuts, capacity 12 -> 6 -> 0, NBT and cleanup marauder
+[VALIDATE] OK paired hitboxes, two cuts, capacity 12 -> 6 -> 0, NBT and cleanup vigilante
+[VALIDATE] OK positive cut keeps longer resistance list as in original bytecode
+[VALIDATE] OK custom tendril health and disabled adaptation
+[VALIDATE] OK 27 original hitboxes on 16 registered mobs
+[VALIDATE] OK eight triple-damage weak points and four normal body regions
+[VALIDATE] OK dragon wing 0 grounds body and blocks takeoff
+[VALIDATE] OK dragon wing 1 grounds body and blocks takeoff
+[VALIDATE] OK dragon head hit disables aerial missiles without removing wings
+[VALIDATE] OK single detached dragon head and NBT restore
+[VALIDATE] OK arrow collision only damages the right tendril and parent
+[VALIDATE] OK prepare client melee target
+[VALIDATE] OK client ray selects left tendril with server part ID
+[VALIDATE] OK tracked severed side, stun and detached mob received by client
+[VALIDATE] Screenshot saved
+[VALIDATE] OK client melee packet severs exactly one side on integrated server
+[VALIDATE] OK stun expires on a tracked mob
+[VALIDATE] OK detached tendril lands and remains passive
+[VALIDATE] Tendril screenshot saved
+[VALIDATE] Tower screenshot saved
+[VALIDATE] OK phase spawner defaults to independent mode
+[VALIDATE] OK independent spawner avoids duplicate vanilla entries
+[VALIDATE] Spawn event matched all 11 phase lists in vanilla mode
+[VALIDATE] OK full adaptation against magic
+[VALIDATE] OK unadapted control takes magic damage
+[VALIDATE] OK sentient lance reach
+[VALIDATE] OK living sword recipe
+[VALIDATE] OK stage I beckon spawned rupter
+[VALIDATE] Wild buglins nearby: 9
+[VALIDATE] OK live natural spawn in darkness
+[VALIDATE] OK save severed summoner and skin 3 for restart
+[VALIDATE] PASS integrated test, reload=false
+[VALIDATE] Test JAR SHA-256 fa67a8fbf952335c75ae2aebc80d031ac96f978dce0e4717c1f436e489fdeabb world=existing
+[VALIDATE] Title screen reached
+[VALIDATE] Loaded phase=2 points=987 reload=true
+[VALIDATE] OK persisted phase and points
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK world reload restores one detached Canra without duplicates
+[VALIDATE] OK world reload preserves severed side, partial HP and resistance limit
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK rupter kill earns 1 EP without double-counting infection
+[VALIDATE] OK COTH I advances to II
+[VALIDATE] OK COTH aura spreads to adjacent sheep
+[VALIDATE] OK COTH II advances to III and awards 6 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify original grass block
+[VALIDATE] OK registered node
+[VALIDATE] OK biome conversion
+[VALIDATE] OK biome reversal
+[VALIDATE] OK 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[VALIDATE] OK Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK cyst screen texture and client slots
+[VALIDATE] OK 12 original potions, 48 localized bottle and tipped arrow variants
+[VALIDATE] OK six paired models hide each side independently and reset between renders
+[VALIDATE] OK dispatcher IV head layer and dragon wing/head geometry
+[VALIDATE] OK 17 auxiliary model variants and 12 projectile sprites
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] OK primitive to adapted
+[VALIDATE] OK evolved longarms exposes two pickable Forge parts
+[VALIDATE] OK four moving flesh merged
+[VALIDATE] OK rupter tunnel cost enforced
+[VALIDATE] OK rupter spends 5 kills to place tunnel
+[VALIDATE] OK randomly ticking tunnel without collision
+[VALIDATE] OK tunnel hatches one burrowing buglin
+[VALIDATE] OK buglin emerges in 50 ticks
+[VALIDATE] OK tunnel restriction uses original spawn phase
+[VALIDATE] OK 14 original flight goals
+[VALIDATE] OK adapted health and melee include base stats
+[VALIDATE] OK single release carrier_heavy (13)
+[VALIDATE] OK single release carrier_light (6)
+[VALIDATE] OK single release carrier_flying (7)
+[VALIDATE] OK viral carrier skips brood
+[VALIDATE] OK burning carrier death bypasses fuse
+[VALIDATE] OK lethal damage triggers delayed release
+[VALIDATE] OK adapted manducater cloak
+[VALIDATE] OK cloaked strike doubles damage and reveals
+[VALIDATE] OK incoming damage breaks cloak
+[VALIDATE] OK longarms sweep hits both cows and spares parasite
+[VALIDATE] OK traveling shockwave hits distant target and terminates
+[VALIDATE] OK yelloweye three spines then grenade
+[VALIDATE] OK ancient dreadnaut drops five pods in one salvo
+[VALIDATE] OK grounded pod releases one parasite
+[VALIDATE] OK phase 6 directly converts cow to feral
+[VALIDATE] OK phase 9 halves ordinary healing
+[VALIDATE] OK phase 10 stats increase once at birth
+[VALIDATE] OK foster strengthens existing resistance
+[VALIDATE] OK parasite status immunities
+[VALIDATE] OK living weapon counts a parasite kill
+[VALIDATE] OK living weapon yields sentient drop over threshold
+[VALIDATE] OK stacked viral amplifier
+[VALIDATE] OK viral II doubles incoming damage
+[VALIDATE] OK prey effect creates one following scent
+[VALIDATE] OK mobGriefing false prevents breach
+[VALIDATE] OK breach takes dirt and leaves chest intact
+[VALIDATE] OK breach cargo lands in 40-slot active cyst
+[VALIDATE] OK cyst inventory and delay persist through NBT
+[VALIDATE] OK 40 cyst slots plus 36 player slots
+[VALIDATE] OK digest delay protects initial contents
+[VALIDATE] OK digesting one item grants 2 EP
+[VALIDATE] OK empty active cyst becomes dormant
+[VALIDATE] OK nidus converts collected kills to points at phase 0
+[VALIDATE] OK nidus creates stage I dispatcher at phase 3
+[VALIDATE] OK toxic web damages then disappears on random tick
+[VALIDATE] OK rupter leaps at a distant target
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_longarms
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_reeker
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_summoner
+[VALIDATE] OK paired hitboxes, two cuts, capacity 8 -> 4 -> 0, NBT and cleanup ada_bolster
+[VALIDATE] OK paired hitboxes, two cuts, capacity 12 -> 6 -> 0, NBT and cleanup marauder
+[VALIDATE] OK paired hitboxes, two cuts, capacity 12 -> 6 -> 0, NBT and cleanup vigilante
+[VALIDATE] OK positive cut keeps longer resistance list as in original bytecode
+[VALIDATE] OK custom tendril health and disabled adaptation
+[VALIDATE] OK 27 original hitboxes on 16 registered mobs
+[VALIDATE] OK eight triple-damage weak points and four normal body regions
+[VALIDATE] OK dragon wing 0 grounds body and blocks takeoff
+[VALIDATE] OK dragon wing 1 grounds body and blocks takeoff
+[VALIDATE] OK dragon head hit disables aerial missiles without removing wings
+[VALIDATE] OK single detached dragon head and NBT restore
+[VALIDATE] OK arrow collision only damages the right tendril and parent
+[VALIDATE] OK prepare client melee target
+[VALIDATE] OK client ray selects left tendril with server part ID
+[VALIDATE] OK tracked severed side, stun and detached mob received by client
+[VALIDATE] Screenshot saved
+[VALIDATE] OK client melee packet severs exactly one side on integrated server
+[VALIDATE] OK stun expires on a tracked mob
+[VALIDATE] OK detached tendril lands and remains passive
+[VALIDATE] Tendril screenshot saved
+[VALIDATE] Tower screenshot saved
+[VALIDATE] OK phase spawner defaults to independent mode
+[VALIDATE] OK independent spawner avoids duplicate vanilla entries
+[VALIDATE] Spawn event matched all 11 phase lists in vanilla mode
+[VALIDATE] OK full adaptation against magic
+[VALIDATE] OK unadapted control takes magic damage
+[VALIDATE] OK sentient lance reach
+[VALIDATE] OK living sword recipe
+[VALIDATE] OK stage I beckon spawned rupter
+[VALIDATE] Wild buglins nearby: 5
+[VALIDATE] OK live natural spawn in darkness
+[VALIDATE] OK save severed summoner and skin 3 for restart
+[VALIDATE] PASS integrated test, reload=true
+
+Validation and ValidationTendrils test classes excluded. Other files identical to the validated JAR entries.
+SHA-256 36110ef29d5b177837ce30da8d2780b908ccd725df2b4e43eb96531967174930

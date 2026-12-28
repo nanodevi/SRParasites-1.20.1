@@ -1,0 +1,30 @@
+/*
+ * Decompiled with CFR 0.152.
+ */
+package com.dhanantry.scapeandrunparasites.client.renderer.entity.deterrent;
+
+import com.dhanantry.scapeandrunparasites.client.model.entity.deterrent.ModelLeemB;
+import com.dhanantry.scapeandrunparasites.entity.monster.deterrent.EntityLeemB;
+import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.renderer.entity.RenderLiving;
+import net.minecraft.client.renderer.entity.RenderManager;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.ResourceLocation;
+
+public class RenderLeemB
+extends RenderLiving<EntityLeemB> {
+    public static final ResourceLocation TEXTURES = new ResourceLocation("srparasites:textures/entity/monster/test.png");
+
+    public RenderLeemB(RenderManager manager) {
+        super(manager, (ModelBase)new ModelLeemB(), 0.4f);
+    }
+
+    protected ResourceLocation getEntityTexture(EntityLeemB entity) {
+        return TEXTURES;
+    }
+
+    protected void applyRotations(EntityLeemB entityLiving, float ageInTicks, float rotationYaw, float partialTicks) {
+        super.func_77043_a((EntityLivingBase)entityLiving, ageInTicks, rotationYaw, partialTicks);
+    }
+}
+

@@ -1,0 +1,171 @@
+[VALIDATE] Title screen reached
+[VALIDATE] Loaded phase=2 points=987 reload=true
+[VALIDATE] OK persisted phase and points
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK rupter kill earns 1 EP without double-counting infection
+[VALIDATE] OK COTH I advances to II
+[VALIDATE] OK COTH aura spreads to adjacent sheep
+[VALIDATE] OK COTH II advances to III and awards 6 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify original grass block
+[VALIDATE] OK registered node
+[VALIDATE] OK biome conversion
+[VALIDATE] OK biome reversal
+[VALIDATE] 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[VALIDATE] OK Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK cyst screen texture and client slots
+[VALIDATE] OK 12 original potions, 48 localized bottle and tipped arrow variants
+[VALIDATE] OK 17 auxiliary model variants and 12 projectile sprites
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] OK primitive to adapted
+[VALIDATE] OK four moving flesh merged
+[VALIDATE] OK rupter tunnel cost enforced
+[VALIDATE] OK rupter spends 5 kills to place tunnel
+[VALIDATE] OK randomly ticking tunnel without collision
+[VALIDATE] OK tunnel hatches one burrowing buglin
+[VALIDATE] OK buglin emerges in 50 ticks
+[VALIDATE] OK tunnel restriction uses original spawn phase
+[VALIDATE] OK 14 original flight goals
+[VALIDATE] OK adapted health and melee include base stats
+[VALIDATE] OK single release carrier_heavy (14)
+[VALIDATE] OK single release carrier_light (7)
+[VALIDATE] OK single release carrier_flying (6)
+[VALIDATE] OK viral carrier skips brood
+[VALIDATE] OK burning carrier death bypasses fuse
+[VALIDATE] OK lethal damage triggers delayed release
+[VALIDATE] OK adapted manducater cloak
+[VALIDATE] OK cloaked strike doubles damage and reveals
+[VALIDATE] OK incoming damage breaks cloak
+[VALIDATE] OK longarms sweep hits both cows and spares parasite
+[VALIDATE] OK traveling shockwave hits distant target and terminates
+[VALIDATE] OK yelloweye three spines then grenade
+[VALIDATE] OK ancient dreadnaut drops five pods in one salvo
+[VALIDATE] OK grounded pod releases one parasite
+[VALIDATE] OK phase 6 directly converts cow to feral
+[VALIDATE] OK phase 9 halves ordinary healing
+[VALIDATE] OK phase 10 stats increase once at birth
+[VALIDATE] OK foster strengthens existing resistance
+[VALIDATE] OK parasite status immunities
+[VALIDATE] OK living weapon counts a parasite kill
+[VALIDATE] OK living weapon yields sentient drop over threshold
+[VALIDATE] OK stacked viral amplifier
+[VALIDATE] OK viral II doubles incoming damage
+[VALIDATE] OK prey effect creates one following scent
+[VALIDATE] OK mobGriefing false prevents breach
+[VALIDATE] OK breach takes dirt and leaves chest intact
+[VALIDATE] OK breach cargo lands in 40-slot active cyst
+[VALIDATE] OK cyst inventory and delay persist through NBT
+[VALIDATE] OK 40 cyst slots plus 36 player slots
+[VALIDATE] OK digest delay protects initial contents
+[VALIDATE] OK digesting one item grants 2 EP
+[VALIDATE] OK empty active cyst becomes dormant
+[VALIDATE] OK nidus converts collected kills to points at phase 0
+[VALIDATE] OK nidus creates stage I dispatcher at phase 3
+[VALIDATE] OK toxic web damages then disappears on random tick
+[VALIDATE] OK rupter leaps at a distant target
+[VALIDATE] Screenshot saved
+[VALIDATE] OK phase spawner defaults to independent mode
+[VALIDATE] OK independent spawner avoids duplicate vanilla entries
+[VALIDATE] Spawn event matched all 11 phase lists in vanilla mode
+[VALIDATE] OK full adaptation against magic
+[VALIDATE] OK unadapted control takes magic damage
+[VALIDATE] OK sentient lance reach
+[VALIDATE] OK living sword recipe
+[VALIDATE] OK stage I beckon spawned rupter
+[VALIDATE] Wild buglins nearby: 6
+[VALIDATE] OK live natural spawn in darkness
+[VALIDATE] PASS integrated test, reload=true
+[VALIDATE] Title screen reached
+[VALIDATE] Loaded phase=2 points=987 reload=true
+[VALIDATE] OK persisted phase and points
+[VALIDATE] OK 20 recipes
+[VALIDATE] OK rupter infects cow
+[VALIDATE] OK cow death
+[VALIDATE] OK assimilated cow
+[VALIDATE] OK rupter kill earns 1 EP without double-counting infection
+[VALIDATE] OK COTH I advances to II
+[VALIDATE] OK COTH aura spreads to adjacent sheep
+[VALIDATE] OK COTH II advances to III and awards 6 EP
+[VALIDATE] OK phase threshold
+[VALIDATE] OK phase cooldown
+[VALIDATE] OK infest grass
+[VALIDATE] OK purify original grass block
+[VALIDATE] OK registered node
+[VALIDATE] OK biome conversion
+[VALIDATE] OK biome reversal
+[VALIDATE] 25 auxiliary entity constructors OK
+[VALIDATE] 100 living entity constructors OK
+[VALIDATE] OK Rendered 100 mob test cases, min vertices per pair 1200
+[VALIDATE] OK cyst screen texture and client slots
+[VALIDATE] OK 12 original potions, 48 localized bottle and tipped arrow variants
+[VALIDATE] OK 17 auxiliary model variants and 12 projectile sprites
+[VALIDATE] OK buglin matured
+[VALIDATE] OK rupter created by growth
+[VALIDATE] OK primitive to adapted
+[VALIDATE] OK four moving flesh merged
+[VALIDATE] OK rupter tunnel cost enforced
+[VALIDATE] OK rupter spends 5 kills to place tunnel
+[VALIDATE] OK randomly ticking tunnel without collision
+[VALIDATE] OK tunnel hatches one burrowing buglin
+[VALIDATE] OK buglin emerges in 50 ticks
+[VALIDATE] OK tunnel restriction uses original spawn phase
+[VALIDATE] OK 14 original flight goals
+[VALIDATE] OK adapted health and melee include base stats
+[VALIDATE] OK single release carrier_heavy (14)
+[VALIDATE] OK single release carrier_light (7)
+[VALIDATE] OK single release carrier_flying (7)
+[VALIDATE] OK viral carrier skips brood
+[VALIDATE] OK burning carrier death bypasses fuse
+[VALIDATE] OK lethal damage triggers delayed release
+[VALIDATE] OK adapted manducater cloak
+[VALIDATE] OK cloaked strike doubles damage and reveals
+[VALIDATE] OK incoming damage breaks cloak
+[VALIDATE] OK longarms sweep hits both cows and spares parasite
+[VALIDATE] OK traveling shockwave hits distant target and terminates
+[VALIDATE] OK yelloweye three spines then grenade
+[VALIDATE] OK ancient dreadnaut drops five pods in one salvo
+[VALIDATE] OK grounded pod releases one parasite
+[VALIDATE] OK phase 6 directly converts cow to feral
+[VALIDATE] OK phase 9 halves ordinary healing
+[VALIDATE] OK phase 10 stats increase once at birth
+[VALIDATE] OK foster strengthens existing resistance
+[VALIDATE] OK parasite status immunities
+[VALIDATE] OK living weapon counts a parasite kill
+[VALIDATE] OK living weapon yields sentient drop over threshold
+[VALIDATE] OK stacked viral amplifier
+[VALIDATE] OK viral II doubles incoming damage
+[VALIDATE] OK prey effect creates one following scent
+[VALIDATE] OK mobGriefing false prevents breach
+[VALIDATE] OK breach takes dirt and leaves chest intact
+[VALIDATE] OK breach cargo lands in 40-slot active cyst
+[VALIDATE] OK cyst inventory and delay persist through NBT
+[VALIDATE] OK 40 cyst slots plus 36 player slots
+[VALIDATE] OK digest delay protects initial contents
+[VALIDATE] OK digesting one item grants 2 EP
+[VALIDATE] OK empty active cyst becomes dormant
+[VALIDATE] OK nidus converts collected kills to points at phase 0
+[VALIDATE] OK nidus creates stage I dispatcher at phase 3
+[VALIDATE] OK toxic web damages then disappears on random tick
+[VALIDATE] OK rupter leaps at a distant target
+[VALIDATE] Screenshot saved
+[VALIDATE] OK phase spawner defaults to independent mode
+[VALIDATE] OK independent spawner avoids duplicate vanilla entries
+[VALIDATE] Spawn event matched all 11 phase lists in vanilla mode
+[VALIDATE] OK full adaptation against magic
+[VALIDATE] OK unadapted control takes magic damage
+[VALIDATE] OK sentient lance reach
+[VALIDATE] OK living sword recipe
+[VALIDATE] OK stage I beckon spawned rupter
+[VALIDATE] Wild buglins nearby: 4
+[VALIDATE] OK live natural spawn in darkness
+[VALIDATE] PASS integrated test, reload=true
+
+Validation.class excluded. Other files identical to the validated JAR entries.
+SHA-256 0dcc1cf862900f3766f365d31463334e48bd8d1568b9b8a9094e9f500ff5fc42

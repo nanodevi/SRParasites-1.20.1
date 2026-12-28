@@ -1,0 +1,31 @@
+
+[parasites]
+	#Use the spawn tables for the current evolution phase.
+	naturalSpawning = true
+	#Maximum natural parasites within 128 blocks, plus 5 per additional player.
+	#Range: 1 ~ 500
+	mobCap = 40
+	callOfTheHive = true
+	damageAdaptation = true
+	evolution = true
+	#Multiplier for evolution points earned through play.
+	#Range: 0.0 ~ 10000.0
+	pointMultiplier = 1.0
+	reinforcements = true
+	#Block spread also respects mobGriefing.
+	blockInfestation = true
+	scentWaves = true
+	nodeSpread = true
+	#Separate phase spawner. Disable to use vanilla monster spawning with the same lists.
+	phaseCustomSpawner = true
+	#Allow listed parasites to break obstructions during pursuit. Also requires mobGriefing.
+	parasiteGriefing = true
+	#Allow active cysts to digest stored items.
+	cystActive = true
+	#Seconds before an active cyst begins digesting stored items.
+	#Range: 0 ~ 86400
+	cystDelay = 25
+	#Health of each new side tendril as a multiple of base maximum health.
+	#Range: 0.5 ~ 100.0
+	tendrilHealth = 0.5
+
