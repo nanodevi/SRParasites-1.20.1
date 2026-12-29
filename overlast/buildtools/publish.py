@@ -20,15 +20,19 @@ for file,reload in [('fresh.log','false'),('game.log','true')]:
     for s in ['[OVERLAST] srp.jar '+sha(srp),'[OVERLAST] overlast.jar '+sha(test),
               'PASS integrated Forge validation, reload='+reload,'19 recipes loaded by server','HUD renders=',
               'Forge beacon placement','complete countdown','bad ending completed','queued full-height block purification',
+              'SRP API 1 catalog and mob families','52 phase/scale combinations','paired signed dimension starts',
+              'half-rate multiplies before the last truncation','low sanity respawn contributes 450',
+              'forced battle deduction uses scale','HUD codec matches commands','HUD received server points and threshold',
               'victory locks evolution gains','All dimensions are saved']:
         require(s in log,file+' missing '+s)
     require(not any(marker in log for marker in ('[OVERLAST] FAILED','/ERROR]','/FATAL]','Missing textures in model overlast')),file+' failed')
     if reload=='true':
-        for s in ('battle and score persisted','player stats persisted','SRP evolution persisted'):
+        for s in ('battle and score persisted','player stats persisted','SRP evolution persisted','paired signed dimension data survived reload','paired cross-dimension activation after reload'):
             require(s in log,'no reload assertion for '+s)
     report+=['',file]+[s for s in log.splitlines() if s.startswith('[OVERLAST]')]
 with zipfile.ZipFile(jar) as release,zipfile.ZipFile(test) as validation:
     actual=set(release.namelist())
+    require(not {'overlast-phases.txt','overlast-families.tsv'} & actual,'SRP tables must come from SrpApi')
     expected={k for k in validation.namelist() if not k.startswith('local/overlast/Validation')}
     require(expected==actual and not release.testzip(),'Incorrect archive contents')
     for key in sorted(actual):

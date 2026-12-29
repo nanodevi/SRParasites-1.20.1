@@ -18,6 +18,8 @@ import java.util.*;
 class InfectedBlock extends Block {
     final String id;
     static final List<String> lures=List.of("one","two","three","four","five","six","seven","eight","nine","ten");
+    private static final int[] LURE_LOSS={0,10,20,50,500,4000,80000,350000,6250000,50000000,72000000};
+    private static final int[] LURE_SCENT={0,1,1,1,2,3,4,5,6,7,8};
     static boolean thin(String id){return id.equals("tunnel")||id.startsWith("gore")||id.contains("bush")||id.startsWith("web")||id.contains("sapling")||id.contains("fog")||id.contains("thin");}
     static Properties props(String id){
         Properties p=Properties.of().strength(id.endsWith("heart")?60:id.contains("stain")?.7f:2.2f).sound(SoundType.WART_BLOCK);
@@ -89,15 +91,44 @@ class InfectedBlock extends Block {
                 v.hurt(level.damageSources().cactus(),id.endsWith("two")?4:8);
         }
     }
+    private boolean useLure(ServerLevel s,BlockPos pos,Player p,Progress d){
+        if(!Settings.EVOLUTION.get()||d.phase==-2||!p.mayBuild()||p.isSpectator())return false;
+        int tier=lures.indexOf(id.substring("evolutionlure_".length()))+1;
+        if(tier==0)return false;
+        var corners=List.of(pos.offset(-3,0,-3),pos.offset(3,0,-3),pos.offset(-3,0,3),pos.offset(3,0,3));
+        if(!corners.stream().allMatch(s::hasChunkAt))return false;
+        boolean array=corners.stream().allMatch(at->s.getBlockState(at).getBlock() instanceof InfectedBlock b
+            &&b.id.startsWith("evolutionlure_"));
+        if(array){
+            // Five lures reduce points. Never consume the pattern for a blocked loss.
+            if(!d.change(s,-LURE_LOSS[tier],false))return false;
+            for(var corner:corners)s.removeBlock(corner,false);
+            Scent.lure(s,p,LURE_SCENT[tier]);
+            var bolt=EntityType.LIGHTNING_BOLT.create(s);
+            if(bolt!=null){
+                bolt.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5);
+                bolt.setVisualOnly(true);
+                s.addFreshEntity(bolt);
+            }
+        }else{
+            // A single lure sets the duration, it does not also subtract points.
+            if(d.phase<0)return false;
+            d.cooldown=s.getGameTime()+20L*Catalog.phases.get(tier).lure();
+            d.setDirty();
+        }
+        s.removeBlock(pos,false);
+        return true;
+    }
     public InteractionResult use(BlockState state,Level level,BlockPos pos,Player p,InteractionHand hand,BlockHitResult hit){
         if(!id.startsWith("evolutionlure_")&&!id.equals("biomepurifier"))return InteractionResult.PASS;
+        if(id.startsWith("evolutionlure_")&&(hand!=InteractionHand.MAIN_HAND||!p.getMainHandItem().isEmpty()))return InteractionResult.PASS;
         if(level instanceof ServerLevel s){
             Progress d=Progress.get(s);
             if(id.startsWith("evolutionlure_")){
-                int i=lures.indexOf(id.split("_")[1])+1;
-                int[] loss={0,10,20,50,500,4000,80000,350000,6250000,50000000,72000000};
-                d.change(s,-loss[i],false);d.cooldown=Math.max(s.getGameTime(),d.cooldown)+20L*Catalog.phases.get(i).lure();d.setDirty();
-                s.removeBlock(pos,false);
+                if(!useLure(s,pos,p,d)){
+                    p.displayClientMessage(d.info(s),true);
+                    return InteractionResult.FAIL;
+                }
             }else purify(s,pos,5);
             p.displayClientMessage(d.info(s),true);
         }

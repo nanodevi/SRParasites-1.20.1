@@ -285,6 +285,12 @@ for path in (assets/'lang').glob('*.json'):
  if 'block.srparasites.parasitetendril' in d:d['item.srparasites.parasitetendril']=d['block.srparasites.parasitetendril']
  if path.stem in ('zh_cn','en_us'):
   zh=path.stem=='zh_cn'
+  d['srp.unlocked']='已解锁自然生成：%s' if zh else 'Natural spawns unlocked: %s'
+  d['srp.locks']='尚未解锁的自然生成规则（%s）' if zh else 'Locked natural spawn rules (%s)'
+  d['srp.reserved']='（预留，当前版本未注册）' if zh else ' (reserved, not registered)'
+  d['srp.legacy_start']='。检测到旧档休眠正值，请管理员核对后按需使用 /srpevolution repair_start' if zh else '. Legacy positive dormant points. Review before /srpevolution repair_start'
+  d['srp.no_repair']='当前维度没有可修复的旧版休眠正值。' if zh else 'No legacy dormant start to repair in this dimension.'
+  d['srp.disabled']='本维度处于禁用阶段，请先用 setphase 选择阶段。' if zh else 'Evolution disabled in this dimension. Use setphase first.'
   d['srp.cyst.title']='纳物囊包（会消耗物品）' if zh else 'Cyst (consumes items)'
   for id,name in {'anc_dreadnaut_ten':'远古惧魔触须' if zh else 'Ancient Dreadnaut Tentacle','seeker':'搜寻者' if zh else 'Seeker','architect':'建筑师' if zh else 'Architect'}.items():
    d['entity.srparasites.'+id]=name

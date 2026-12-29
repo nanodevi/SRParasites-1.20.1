@@ -1,5 +1,6 @@
 """Build OverLast against the SRP release in srparasites/dist."""
 from project import *
+import tomllib
 from overlast_assets import convert
 src = base/'src'
 out = work
@@ -8,6 +9,14 @@ srp = srp_release
 name = 'OverLast-1.20.1-0.2.9B12-port-alpha.jar'
 if hashlib.sha256(original.read_bytes()).hexdigest()!='d4bf0b2fb283e1af9feff8ca47ca001da35636f5febc02dfa216a282279f1011':
     raise ValueError('OverLast input does not match the 0.2.9B12 reference')
+# Catch an obsolete paired release at build time, before loading the game.
+with zipfile.ZipFile(srp) as parent:
+    meta = tomllib.loads(parent.read('META-INF/mods.toml').decode())['mods'][0]
+    expected = tomllib.loads((src/'main/resources/META-INF/mods.toml').read_text('utf8'))
+    requirement = next(d for d in expected['dependencies']['overlast'] if d['modId']=='srparasites')
+    if (meta['modId']!='srparasites' or not requirement['mandatory'] or
+        requirement['versionRange']!='['+meta['version']+']' or 'local/srp/SrpApi.class' not in parent.namelist()):
+        raise ValueError('SRP dist must supply SrpApi and the exact version required in OverLast mods.toml')
 test = 'test' in sys.argv
 j = read(game/(profile+'.json'))
 classpath = [tools/'named.jar',srp,*packages(j),*(libs/'net/minecraftforge').glob('*/'+ver+'/*-'+ver+'.jar')]

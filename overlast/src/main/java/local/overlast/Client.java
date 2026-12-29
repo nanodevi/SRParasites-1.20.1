@@ -103,7 +103,7 @@ public final class Client {
         }
         if((s.flags()&1)!=0){
             int phase=Mth.clamp(s.phase(),-2,10);
-            float progress=phase<0?0:phase==10?1:(float)s.points()/Sync.levels[phase+1];
+            float progress=phase<0?0:phase==10?1:(float)s.points()/s.nextThreshold();
             String text=s.points()>=10000000?String.format(Locale.ROOT,"%.2fmP",s.points()/1e6):
                 s.points()>=100000?String.format(Locale.ROOT,"%.2fkP",s.points()/1e3):s.points()+"P";
             bar(g,x,y,"evolutionbar"+phase,progress,text);

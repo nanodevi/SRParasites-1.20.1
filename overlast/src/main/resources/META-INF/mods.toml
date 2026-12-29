@@ -3,7 +3,7 @@ loaderVersion="[47,48)"
 license="All Rights Reserved"
 [[mods]]
 modId="overlast"
-version="0.2.9B12.1201-alpha.1"
+version="0.2.9B12.1201-alpha.1.1"
 displayName="OverLast • 末世扩展"
 authors="Original mod by Acherlins, Elflia, Anihero, Kitakamippko, lokun_ganjin"
 description='''Unofficial local Forge 1.20.1 port of OverLast (0.2.9B12, internally 0.3.0) for the local SRParasites 1.9.21 port.'''
@@ -22,6 +22,6 @@ side="BOTH"
 [[dependencies.overlast]]
 modId="srparasites"
 mandatory=true
-versionRange="[1.9.21.1201-alpha.2.2]"
+versionRange="[1.9.21.1201-alpha.2.3]"
 ordering="AFTER"
 side="BOTH"

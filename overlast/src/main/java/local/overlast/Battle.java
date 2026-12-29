@@ -1,5 +1,7 @@
 package local.overlast;
 
+import local.srp.SrpApi;
+
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -221,13 +223,25 @@ public final class Battle {
         d.text++;dialogue(l,d);
         if(++d.timer>=ends[d.wave])enter(l,d,d.wave+1);
     }
+    private static void deduct(ServerLevel level,int points){
+        SrpApi.purifyPoints(level,(int)(points*Config.evolution.get()));
+    }
     static void cleanse(ServerLevel l,CalendarData d){
         int t=d.timer;if(t<1442)return;
         int phase=Srp.phase(l);
-        int amount=t<=2162?(phase>=8?5000000+(phase>=9?8000000:0)+(phase==10?10000000:0):0):
-            t<=2882?(phase>=7?1500000:0):t<=3602?(phase>=6?120000:0):t<=4322?(phase>=5?60000:0):
-            t<=4562?(phase>=4?6000:0):(phase>=4?6600:phase>=3?600:0);
-        if(amount>0)Srp.change(l,-amount,true);
+        // Each high-phase payment can lower the phase before the next one.
+        if(t<=2162){
+            if(phase>=8)deduct(l,5000000);
+            if(Srp.phase(l)>=9)deduct(l,8000000);
+            if(Srp.phase(l)==10)deduct(l,10000000);
+        }else if(t<=2882){if(phase>=7)deduct(l,1500000);}
+        else if(t<=3602){if(phase>=6)deduct(l,120000);}
+        else if(t<=4322){if(phase>=5)deduct(l,60000);}
+        else if(t<=4562){if(phase>=4)deduct(l,6000);}
+        else if(phase>=3){
+            deduct(l,600);
+            if(phase>=4)deduct(l,6000);
+        }
         if(t>=4322&&t<=4482&&(t-4322)%20==0){
             int[][] offsets={{0,0},{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}};
             var offset=offsets[(t-4322)/20];Device.jobs(l).enqueue(d.origin.offset(32*offset[0],0,32*offset[1]));

@@ -126,10 +126,11 @@ public class Validation {
                 reload=Files.exists(Path.of("saves",NAME,"srp.checked"));
                 note("Loaded phase="+d.phase+" points="+d.points+" reload="+reload);
                 if(reload)check(d.phase==2&&d.points==987,"persisted phase and points");
+                ValidationEvolution.checkDimensions(s,reload);
                 boolean hasFixture=reload&&Files.readString(Path.of("saves",NAME,"srp.checked")).contains("tendrils");
                 Files.deleteIfExists(Path.of("saves",NAME,"srp.checked"));
                 check(s.getRecipeManager().getRecipes().stream().filter(r->r.getId().getNamespace().equals("srparasites")).count()==20,"20 recipes");
-                d.setPhase(0);
+                d.setPhase(s,0);
                 s.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,event.getServer());
                 s.setDayTime(1000);s.setWeatherParameters(12000,0,false,false);
                 var center=player.blockPosition();
@@ -139,6 +140,7 @@ public class Validation {
                 if(hasFixture)ValidationTendrils.reloaded(s);
                 for(var v:s.getEntitiesOfClass(Mob.class,new AABB(BlockPos.containing(at)).inflate(30)))v.discard();
                 player.teleportTo(s,at.x,at.y,at.z,180,7);
+                ValidationEvolution.interactions(s,player,BlockPos.containing(at.add(-8,0,4)));
                 larva=Ecology.spawn(s,"buglin",at.add(-3,0,-6));larva.growAt=10;larva.setPersistenceRequired();
                 rupter=Ecology.spawn(s,"rupter",at.add(1,0,-6));
                 cow=EntityType.COW.create(s);cow.moveTo(at.x+1,at.y,at.z-6.5);cow.setNoAi(true);s.addFreshEntity(cow);
@@ -149,7 +151,7 @@ public class Validation {
                 infectionTests(s,player);
                 d.change(s,395,false);check(d.phase==1,"phase threshold");
                 d.change(s,2000,false);check(d.phase==1&&d.points==402,"phase cooldown");
-                d.setPhase(0);
+                d.setPhase(s,0);
                 var b=BlockPos.containing(at.add(7,-1,0));check(InfectedBlock.infest(s,b),"infest grass");
                 check(InfectedBlock.purify(s,b,1)==1&&s.getBlockState(b).is(Blocks.GRASS_BLOCK),"purify original grass block");
                 var node=b.above();
@@ -186,7 +188,7 @@ public class Validation {
                 int i=0;for(String id:List.of("sim_cow","rupter","buglin","sim_human","pri_longarms")){
                     var p=Ecology.spawn(s,id,at.add(3.8-i*1.9,0,-6.5));p.setNoAi(true);p.setYRot(0);p.setYBodyRot(0);p.setYHeadRot(0);i++;
                 }
-                Progress.get(s).setPhase(2);Progress.get(s).change(s,187,true);
+                Progress.get(s).setPhase(s,2);Progress.get(s).change(s,187,true);
             }
             if(tick==125){
                 ValidationTendrils.finish(s);
@@ -202,14 +204,14 @@ public class Validation {
                 check(natural.getSpawnerDataList().isEmpty(),"independent spawner avoids duplicate vanilla entries");
                 Settings.CUSTOM.set(false);
                 try{for(int phase=0;phase<=10;phase++){
-                    d.setPhase(phase);
+                    d.setPhase(s,phase);
                     var e=new net.minecraftforge.event.level.LevelEvent.PotentialSpawns(s,MobCategory.MONSTER,player.blockPosition(),net.minecraft.util.random.WeightedRandomList.create());
                     net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(e);
-                    if(e.getSpawnerDataList().size()!=d.current().choices().size())throw new AssertionError("Spawn table phase "+phase);
+                    if(e.getSpawnerDataList().size()!=ValidationEvolution.SPAWNS[phase]||Ecology.spawnTable(s).size()!=ValidationEvolution.SPAWNS[phase])throw new AssertionError("Spawn table phase "+phase);
                 }
                 }finally{Settings.CUSTOM.set(true);}
                 note("Spawn event matched all 11 phase lists in vanilla mode");
-                d.setPhase(0);
+                d.setPhase(s,0);
                 for(int x=-47;x<=47;x++)for(int z=-47;z<=47;z++){
                     if(Math.max(Math.abs(x),Math.abs(z))<23)continue;
                     var tile=BlockPos.containing(at.add(x,-1,z));
@@ -241,7 +243,7 @@ public class Validation {
                 s.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,event.getServer());
                 for(var v:s.getEntitiesOfClass(Parasite.class,new AABB(BlockPos.containing(at)).inflate(150)))v.discard();
                 for(var v:s.getEntitiesOfClass(Tendril.class,new AABB(BlockPos.containing(at)).inflate(30)))v.discard();
-                var d=Progress.get(s);d.setPhase(2);d.change(s,187,true);
+                var d=Progress.get(s);d.setPhase(s,2);d.change(s,187,true);
                 d.cooldown=s.getGameTime()+200;d.setDirty();
                 ValidationTendrils.saveFixture(s);
                 Files.writeString(Path.of("saves",NAME,"srp.checked"),"987 tendrils");
@@ -265,21 +267,21 @@ public class Validation {
     }
     static void lateGame(ServerLevel s,ServerPlayer player){
         var v=at.add(-8,0,-8);var d=Progress.get(s);
-        d.setPhase(6);
+        d.setPhase(s,6);
         var cow=EntityType.COW.create(s);cow.moveTo(v);s.addFreshEntity(cow);
         var feral=Ecology.assimilate(s,cow,true);
         check(feral!=null&&feral.id.equals("fer_cow")&&cow.isRemoved(),"phase 6 directly converts cow to feral");
         feral.discard();
-        d.setPhase(9);
+        d.setPhase(s,9);
         var g=EntityType.IRON_GOLEM.create(s);g.moveTo(v);s.addFreshEntity(g);g.setHealth(30);g.heal(10);
         check(g.getHealth()==35,"phase 9 halves ordinary healing");g.discard();
-        d.setPhase(10);
+        d.setPhase(s,10);
         var p=Ecology.spawn(s,"pri_longarms",v);
         check(Math.abs(p.getMaxHealth()-45*1.07)<.01&&Math.abs(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)-15*1.07)<.01,"phase 10 stats increase once at birth");
         p.adaptation.putInt("magic",2);p.foster();
         check(p.adaptation.getInt("magic")==3,"foster strengthens existing resistance");
         check(!p.addEffect(new net.minecraft.world.effect.MobEffectInstance(SRP.effect("needler"),200))&&!p.addEffect(new net.minecraft.world.effect.MobEffectInstance(SRP.effect("corrosive"),200)),"parasite status immunities");
-        d.setPhase(0);
+        d.setPhase(s,0);
         var weapon=new net.minecraft.world.item.ItemStack(SRP.item("weapon_sword"));
         p.setHealth(0);weapon.hurtEnemy(p,player);
         check(weapon.getOrCreateTag().getInt("Biomass")==48,"living weapon counts a parasite kill");p.discard();
@@ -299,7 +301,7 @@ public class Validation {
     }
     static void cystTests(ServerLevel s,ServerPlayer player){
         var v=at.add(-8,0,3);var b=BlockPos.containing(v);var area=new AABB(b).inflate(8);
-        var d=Progress.get(s);d.setPhase(0);
+        var d=Progress.get(s);d.setPhase(s,0);
         var mob=Ecology.spawn(s,"pri_longarms",v);var pos=b.east().above();
         s.setBlockAndUpdate(pos,Blocks.DIRT.defaultBlockState());s.setBlockAndUpdate(pos.above(),Blocks.CHEST.defaultBlockState());
         var grief=s.getGameRules().getRule(GameRules.RULE_MOBGRIEFING);
@@ -333,7 +335,7 @@ public class Validation {
         var feeder=Ecology.spawn(s,"rupter",v.add(3,0,0));feeder.kills=41;
         nidus.ticks=19;nidus.tick(s);
         check(s.isEmptyBlock(b)&&feeder.kills==0&&d.points==125,"nidus converts collected kills to points at phase 0");
-        d.setPhase(3);s.setBlockAndUpdate(b,SRP.block("dodn").defaultBlockState());
+        d.setPhase(s,3);s.setBlockAndUpdate(b,SRP.block("dodn").defaultBlockState());
         nidus=(Cyst.Nidus)s.getBlockEntity(b);feeder.kills=41;nidus.ticks=19;nidus.tick(s);
         check(s.isEmptyBlock(b)&&!s.getEntitiesOfClass(Parasite.class,area,x->x.id.equals("dispatcher_si")).isEmpty(),"nidus creates stage I dispatcher at phase 3");
         clear(s,area);
@@ -344,13 +346,13 @@ public class Validation {
         var jumper=Ecology.spawn(s,"rupter",v);jumper.setOnGround(true);jumper.siege.ready=39;jumper.setTarget(player);
         jumper.siege.tick(s);
         check(jumper.siege.jumping&&jumper.getDeltaMovement().horizontalDistance()>2,"rupter leaps at a distant target");jumper.discard();
-        d.setPhase(0);
+        d.setPhase(s,0);
     }
     static void scenarios(ServerLevel s){
         var b=BlockPos.containing(at.add(4,0,-8));
         var v=Vec3.atBottomCenterOf(b);
         var area=new AABB(b).inflate(15);
-        var d=Progress.get(s);d.setPhase(0);
+        var d=Progress.get(s);d.setPhase(s,0);
         var r=Ecology.spawn(s,"rupter",v);r.kills=4;
         check(!r.outbreak.tunnel(s),"rupter tunnel cost enforced");
         r.kills=5;
@@ -364,7 +366,7 @@ public class Validation {
         for(int i=0;i<50;i++)larva.outbreak.emerge();
         check(larva.getFloorTimer()<0,"buglin emerges in 50 ticks");
         s.removeBlock(b,false);larva.discard();r.discard();
-        d.setPhase(3);r=Ecology.spawn(s,"rupter",v);r.kills=5;d.setPhase(0);
+        d.setPhase(s,3);r=Ecology.spawn(s,"rupter",v);r.kills=5;d.setPhase(s,0);
         check(!r.outbreak.tunnel(s),"tunnel restriction uses original spawn phase");r.discard();
         check(Catalog.combat.values().stream().filter(Catalog.Combat::fly).count()==14&&!Catalog.combat.get("anc_overlord").fly()&&Catalog.combat.get("pri_yelloweye").fly(),"14 original flight goals");
         check(Catalog.mobs.get("ada_longarms").health()==95&&Catalog.mobs.get("ada_manducater").health()==45&&Catalog.mobs.get("ada_yelloweye").damage()==17,"adapted health and melee include base stats");

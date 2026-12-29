@@ -90,16 +90,28 @@ public final class Ecology {
         if(!(e.getEntity() instanceof Player)&&e.getEntity().hasEffect(SRP.effect("coth"))&&e.getEntity().level() instanceof ServerLevel s&&Progress.get(s).phase>=3)e.getDrops().clear();
     }
     // SRP has a separate spawn pass so vanilla monster saturation cannot stall an outbreak.
+    @SubscribeEvent public static void started(net.minecraftforge.event.server.ServerStartedEvent event){
+        EvolutionLocks.initialize(event.getServer());
+    }
+    static boolean naturalAllowed(ServerLevel level,String id){
+        return Settings.NATURAL.get()&&Progress.get(level).phase>=0&&!EvolutionLocks.get(level).locked(id);
+    }
+    static List<Catalog.Spawn> spawnTable(ServerLevel level){
+        var progress=Progress.get(level);
+        if(progress.phase<0||!Settings.NATURAL.get())return List.of();
+        return EvolutionLocks.get(level).spawns(progress.current());
+    }
     @SubscribeEvent public static void customSpawn(TickEvent.LevelTickEvent event){
         if(event.phase!=TickEvent.Phase.END||!(event.level instanceof ServerLevel s)
            ||s.getGameTime()%100!=0||!Settings.CUSTOM.get()||!Settings.NATURAL.get()||!s.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)
            ||s.getDifficulty()==net.minecraft.world.Difficulty.PEACEFUL||s.players().isEmpty())return;
         var d=Progress.get(s);
-        if(d.phase<0||d.current().choices().isEmpty())return;
+        var table=spawnTable(s);
+        int weight=table.stream().mapToInt(Catalog.Spawn::weight).sum();
+        if(weight<=0)return;
         for(var player:s.players()){
             if(player.isSpectator()||!room(s,player.blockPosition(),Settings.CAP.get()+5*(s.players().size()-1),128))continue;
-            var table=d.current().choices();
-            int value=s.random.nextInt(table.stream().mapToInt(Catalog.Spawn::weight).sum());
+            int value=s.random.nextInt(weight);
             var entry=table.get(0);
             for(var candidate:table)if((value-=candidate.weight())<0){entry=candidate;break;}
             int remaining=Settings.CAP.get()+5*(s.players().size()-1)-s.getEntitiesOfClass(Parasite.class,new AABB(player.blockPosition()).inflate(128)).size();
@@ -124,7 +136,7 @@ public final class Ecology {
                        ||!SpawnPlacements.checkSpawnRules(type,s,MobSpawnType.NATURAL,pos,s.random))continue;
                     Parasite m=type.create(s);m.moveTo(pos,s.random.nextFloat()*360,0);
                     if(!s.noCollision(m)||!m.checkSpawnObstruction(s))continue;
-                    m.finalizeSpawn(s,s.getCurrentDifficultyAt(pos),MobSpawnType.NATURAL,null,null);
+                    ForgeEventFactory.onFinalizeSpawn(m,s,s.getCurrentDifficultyAt(pos),MobSpawnType.NATURAL,null,null);
                     if(!m.isSpawnCancelled()&&s.addFreshEntity(m))count++;
                 }
                 if(count>0)break;
@@ -133,15 +145,14 @@ public final class Ecology {
     }
     @SubscribeEvent public static void spawning(LevelEvent.PotentialSpawns e){
         if(e.getMobCategory()!=MobCategory.MONSTER||!(e.getLevel() instanceof ServerLevel s))return;
-        var d=Progress.get(s);
-        if(d.phase<0||!Settings.NATURAL.get()||Settings.CUSTOM.get())return;
-        for(var v:d.current().choices())e.addSpawnerData(new SpawnerData(SRP.mobs.get(v.id()).get(),v.weight(),v.min(),v.max()));
+        if(Settings.CUSTOM.get())return;
+        for(var v:spawnTable(s))e.addSpawnerData(new SpawnerData(SRP.mobs.get(v.id()).get(),v.weight(),v.min(),v.max()));
     }
     @SubscribeEvent public static void finalizeSpawn(MobSpawnEvent.FinalizeSpawn e){
         if(e.getSpawnType()!=MobSpawnType.NATURAL)return;
         if(e.getEntity() instanceof Parasite m){
             ServerLevel s=e.getLevel().getLevel();
-            if(!Settings.NATURAL.get()||!Ecology.room(s,m.blockPosition(),Settings.CAP.get()+Math.max(0,s.players().size()-1)*5,128)){
+            if(!naturalAllowed(s,m.id)||!Ecology.room(s,m.blockPosition(),Settings.CAP.get()+Math.max(0,s.players().size()-1)*5,128)){
                 e.setSpawnCancelled(true);return;
             }
 
@@ -248,8 +259,21 @@ public final class Ecology {
         root.then(literal("getphase").executes(c->report(c.getSource(),null,0)));
         root.then(literal("getpoints").executes(c->report(c.getSource(),null,0)));
         for(String op:List.of("setphase","setpoints","addpoints"))
-            root.then(literal(op).requires(s->s.hasPermission(2)).then(argument("value",op.equals("setphase")?integer(-1,10):integer())
+            root.then(literal(op).requires(s->s.hasPermission(2)).then(argument("value",op.equals("setphase")?integer(-2,10):integer())
                 .executes(c->report(c.getSource(),op,getInteger(c,"value")))));
+        for(String op:List.of("evolutionlock_getlist","evolutionlock_reset"))
+            root.then(literal(op).requires(s->s.hasPermission(2)).executes(c->{
+                var locks=EvolutionLocks.get(c.getSource().getLevel());
+                if(op.equals("evolutionlock_reset"))locks.reset();
+                c.getSource().sendSuccess(locks::report,false);return 1;
+            }));
+        root.then(literal("repair_start").requires(s->s.hasPermission(2)).executes(c->{
+            var level=c.getSource().getLevel();
+            if(!Progress.get(level).repairStart(level)){
+                c.getSource().sendFailure(Component.translatable("srp.no_repair"));return 0;
+            }
+            return report(c.getSource(),null,0);
+        }));
         for(String key:List.of("toggle_evolutionloss","toggle_evolutiongaining")){
             root.then(literal(key).requires(src->src.hasPermission(2)).executes(c->{
                 var d=Progress.get(c.getSource().getLevel());boolean stop;
@@ -275,8 +299,11 @@ public final class Ecology {
     }
     static int report(net.minecraft.commands.CommandSourceStack source,String op,int value){
         ServerLevel s=source.getLevel();var d=Progress.get(s);
-        if("setphase".equals(op))d.setPhase(value);
-        if("setpoints".equals(op)){d.setPhase(0);d.change(s,value,true);}
+        if("setphase".equals(op))d.setPhase(s,value);
+        if(d.phase==-2&&("setpoints".equals(op)||"addpoints".equals(op))){
+            source.sendFailure(Component.translatable("srp.disabled"));return 0;
+        }
+        if("setpoints".equals(op))d.setPoints(s,value);
         if("addpoints".equals(op))d.change(s,value,true);
         source.sendSuccess(()->d.info(s),false);return 1;
     }

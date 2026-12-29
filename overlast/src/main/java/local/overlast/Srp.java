@@ -1,7 +1,6 @@
 package local.overlast;
 
-import java.io.*;
-import java.lang.reflect.*;
+import local.srp.SrpApi;
 import java.util.*;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -10,70 +9,34 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraftforge.registries.ForgeRegistries;
 
-// Alpha 2.2 keeps its SavedData types package-private. Resolve those members once.
-// All changes run on the level thread through SRP's own methods. No second evolution file.
 final class Srp {
-    private static Method method(String type,String name,Class<?>... args){
-        try{
-            var m=Class.forName("local.srp."+type).getDeclaredMethod(name,args);
-            m.setAccessible(true); return m;
-        }catch(ReflectiveOperationException e){throw new IllegalStateException("Expected SRP port Alpha 2.2",e);}
+    static void checkApi(){
+        if(SrpApi.version()!=1||SrpApi.threshold(0)!=0||SrpApi.family("rupter").isEmpty())
+            throw new IllegalStateException("OverLast requires SRP API 1 and the SRP 1.9.21 catalog");
+        for(int i=1;i<=10;i++)if(SrpApi.threshold(i)<=SrpApi.threshold(i-1))
+            throw new IllegalStateException("Invalid SRP evolution threshold at phase "+i);
     }
-    private static Field field(String type,String name){
-        try{
-            var f=Class.forName("local.srp."+type).getDeclaredField(name);
-            f.setAccessible(true);return f;
-        }catch(ReflectiveOperationException e){throw new IllegalStateException("SRP "+type+"."+name,e);}
-    }
-    private static Object call(Method m,Object receiver,Object... args){
-        try{return m.invoke(receiver,args);}catch(ReflectiveOperationException e){throw new IllegalStateException(m.toString(),e);}
-    }
-    private static Object read(Field f,Object o){
-        try{return f.get(o);}catch(IllegalAccessException e){throw new IllegalStateException(e);}
-    }
-    private static final Method GET=method("Progress","get",ServerLevel.class),
-        CHANGE=method("Progress","change",ServerLevel.class,int.class,boolean.class),
-        NODES=method("Nodes","get",ServerLevel.class), TIER=method("Nodes$Heart","tier",ServerLevel.class),
-        RESTORE=method("Nodes","restore",ServerLevel.class,BlockPos.class,Block.class),
-        BIOME=method("Nodes","change",ServerLevel.class,BlockPos.class,int.class,boolean.class),
-        REMOVE=method("Nodes","remove",ServerLevel.class,BlockPos.class);
-    private static final Field PHASE=field("Progress","phase"),POINTS=field("Progress","points"),
-        LOCK=field("Progress","preventGain"),HEARTS=field("Nodes","hearts"),POS=field("Nodes$Heart","pos"),
-        COLONY=field("Nodes$Heart","colony");
-    static int phase(ServerLevel l){return (int)read(PHASE,call(GET,null,l));}
-    static int points(ServerLevel l){return (int)read(POINTS,call(GET,null,l));}
-    static void change(ServerLevel l,int delta,boolean force){
-        if(delta!=0)call(CHANGE,call(GET,null,l),l,delta,force);
-    }
+    static int phase(ServerLevel l){return SrpApi.evolution(l).phase();}
+    static int points(ServerLevel l){return SrpApi.evolution(l).points();}
     static void finish(ServerLevel l){
-        change(l,-points(l),true);
-        var data=(SavedData)call(GET,null,l);
-        try{LOCK.setBoolean(data,true);data.setDirty();}catch(IllegalAccessException e){throw new IllegalStateException(e);}
-        var nodes=call(NODES,null,l);
-        for(Object h:List.copyOf((List<?>)read(HEARTS,nodes))){
-            if((boolean)read(COLONY,h))continue;
-            BlockPos at=(BlockPos)read(POS,h);
-            if(l.hasChunkAt(at)&&l.getBlockState(at).is(ForgeRegistries.BLOCKS.getValue(key("biomeheart"))))
-                l.removeBlock(at,false);
-            else call(REMOVE,nodes,l,at);
-        }
+        SrpApi.finishEvolution(l);
+        SrpApi.clearNodes(l);
     }
-    static int rate(int phase){
-        return phase<3||phase>7?0:(int)(((Sync.levels[phase+1]-Sync.levels[phase])/4000)*Config.evolution.get());
+    static int rate(int phase){return rate(phase,1);}
+    static int rate(int phase,int factor){
+        if(phase<3||phase>7)return 0;
+        // OverUtil first divides the phase interval, then scales the entire event.
+        int unit=(SrpApi.threshold(phase+1)-SrpApi.threshold(phase))/4000;
+        return (int)((long)unit*factor*Config.evolution.get());
     }
     static List<String> nodes(ServerLevel l){
-        var result=new ArrayList<String>();
-        for(Object h:(List<?>)read(HEARTS,call(NODES,null,l))){
-            if(!(boolean)read(COLONY,h))result.add("["+((BlockPos)read(POS,h)).toShortString()+", "+call(TIER,h,l)+"]");
-        }
-        return result;
+        return SrpApi.nodes(l).stream().map(h->"["+h.position().toShortString()+", "+h.tier()+"]").toList();
     }
-    static void biome(ServerLevel l,BlockPos p){call(BIOME,call(NODES,null,l),l,p,16,false);}
+    static void biome(ServerLevel l,BlockPos p){SrpApi.restoreBiomes(l,p,16);}
     static BlockState restore(ServerLevel l,BlockPos p,Block fallback){
-        return (BlockState)call(RESTORE,call(NODES,null,l),l,p,fallback);
+        return SrpApi.restoreBlock(l,p,fallback);
     }
     static ResourceLocation key(String s){return ResourceLocation.fromNamespaceAndPath("srparasites",s);}
     static MobEffect effect(String id){return ForgeRegistries.MOB_EFFECTS.getValue(key(id));}

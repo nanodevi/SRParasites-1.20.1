@@ -1,4 +1,4 @@
-"""Publish a local alpha only if it matches the validated classes and resources."""
+"""Publish a verified local alpha. Pass --no-install to stage dist without updating PCL."""
 from project import *
 from collections import Counter
 import csv, datetime
@@ -13,6 +13,17 @@ for testfile in (work/'validation-fresh.log',work/'game.log'):
  assert '[VALIDATE] Test JAR SHA-256 '+testhash in checklog,'Test log does not match current test.jar'
  for marker in ['six paired models','27 original hitboxes on 16 registered mobs','eight triple-damage weak points','dragon wing 1 grounds body','single detached dragon head','dispatcher IV head layer','arrow collision only damages','client melee packet severs exactly one side','tracked severed side','detached tendril lands','custom tendril health','Tendril screenshot saved','Tower screenshot saved']:
   assert marker in checklog,(testfile,marker)
+ fresh=testfile.name=='validation-fresh.log'
+ assert ('world=new' if fresh else 'world=existing') in checklog
+ assert '[VALIDATE] PASS integrated test, reload='+str(not fresh).lower() in checklog
+ for marker in ['60 signed boundary cases','explicit legacy repair preserves','disabled phase -2','cooldown blocks gains and losses',
+                'five lures consume four corners','natural finalization cannot bypass','both spawn paths keep the unlock',
+                'Spawn event matched all 11 phase lists','All dimensions are saved']:
+  assert marker in checklog,(testfile,marker)
+ for marker in (['negative dimension starts'] if fresh else ['global unlocks survive rollback and restart',
+                'signed debt and dormant zero survive restart','positive points activate both dimensions']):
+  assert marker in checklog,(testfile,marker)
+ assert not any(tag in checklog for tag in ['/ERROR]','/FATAL]'])
  assert checklog.count('[VALIDATE] OK paired hitboxes, two cuts, capacity')==6
  for marker in ['[VALIDATE] PASS integrated test','17 auxiliary model variants and 12 projectile sprites','12 original potions, 48 localized','COTH II advances to III','living weapon yields sentient drop','ancient dreadnaut drops five pods','live natural spawn in darkness','independent spawner avoids duplicate','40-slot active cyst','nidus creates stage I','rupter leaps at a distant target']:
   assert marker in checklog,(testfile,marker)
@@ -35,6 +46,7 @@ with zipfile.ZipFile(release) as prod, zipfile.ZipFile(work/'test.jar') as test:
  assert len(mobs)==100 and len(table('aux'))==25 and len(table('phases'))==11
  parts=Counter(r[0] for r in table('parts'))
  assert sum(parts.values())==27 and len(parts)==16
+ assert 'local/srp/SrpApi.class' in names and 'local/srp/EvolutionLocks.class' in names
  assert 'local/srp/MultipartParasite$Part.class' in names and 'local/srp/Tendril.class' in names
  lang=json.loads(prod.read('assets/srparasites/lang/zh_cn.json'))
  for f in names:
@@ -54,10 +66,11 @@ with zipfile.ZipFile(release) as prod, zipfile.ZipFile(work/'test.jar') as test:
  print({k:len(table(k)) for k in ('blocks','items','sounds','effects','mobs','aux','skins','potions','eggs','sprites','leaps','grief')})
 assert hashlib.sha256(orig.read_bytes()).hexdigest()=='f803ab3882bc8047858a23e2376aaa8fb87d7e54a324b9183b4a033ee076ddea'
 assert game.parent==versions and read(game/(profile+'.json'))['id']==profile
+install='--no-install' not in sys.argv
 installed=game/'mods'/release.name
 others=[k.name for k in (game/'mods').glob('*.jar') if k!=installed]
 if others:print('Other user mods left unchanged:',others)
-if installed.exists() and digest(installed)!=digest(release):
+if install and installed.exists() and digest(installed)!=digest(release):
  backup=work/'previous-builds'/digest(installed)
  backup.mkdir(parents=True,exist_ok=True)
  for f in dist.iterdir():
@@ -65,7 +78,7 @@ if installed.exists() and digest(installed)!=digest(release):
  shutil.copyfile(installed,backup/installed.name)
  assert digest(backup/installed.name)==digest(installed)
  print('Previous build saved to',backup)
-for target in [dist/release.name,installed]:
+for target in ([dist/release.name,installed] if install else [dist/release.name]):
  staged=target.with_suffix('.jar.new')
  shutil.copyfile(release,staged);assert digest(staged)==digest(release)
  staged.replace(target);assert digest(target)==digest(release)
@@ -80,6 +93,6 @@ shutil.copyfile(work/'client/saves/SRPValidation/serverconfig/srparasites-server
 summary=[]
 for f in (work/'validation-fresh.log',work/'game.log'):
  summary.extend(l for l in f.read_text('utf8',errors='replace').splitlines() if l.startswith('[VALIDATE]'))
-summary+=['','Validation and ValidationTendrils test classes excluded. Other files identical to the validated JAR entries.','SHA-256 '+hashlib.sha256(release.read_bytes()).hexdigest()]
+summary+=['','Validation* test classes excluded. Other files identical to the validated JAR entries.','SHA-256 '+hashlib.sha256(release.read_bytes()).hexdigest()]
 (dist/'Forge实测.txt').write_text('\n'.join(summary)+'\n','utf8')
-print('Installed and verified:',release.name,summary[-1])
+print('Installed and verified:' if install else 'Verified dist:',release.name,summary[-1])

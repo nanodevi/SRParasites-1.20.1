@@ -75,14 +75,10 @@ def convert(original,srp,dest):
         en.update({'message.overlast.missing':'Missing %s × %s','message.winter_core_block.active':'Winter core activated!'})
         for locale,d in [('zh_cn',texts),('en_us',{**texts,**en})]:
             save(assets/('lang/'+locale+'.json'),d)
-        # Use the exact thresholds packaged with the port that supplies the evolution data.
+        # The parent owns both tables. Verify its API without packaging stale copies.
         levels=[int(l.split('\t')[1]) for l in parent.read('srp-phases.tsv').decode().splitlines()]
-        assert len(levels)==11 and levels==sorted(levels)
-        with (dest/'overlast-families.tsv').open('w',encoding='utf8') as f:
-            for line in parent.read('srp-mobs.tsv').decode().splitlines():
-                row=line.split('\t')
-                print(row[0],row[-1],sep='\t',file=f)
-        (dest/'overlast-phases.txt').write_text(' '.join(map(str,levels)),'ascii')
+        assert len(levels)==11 and levels==sorted(set(levels)) and levels[0]==0
+        assert len(parent.read('srp-mobs.tsv').decode().splitlines())==100
         known=set()
         for name in ('items','blocks'):
             known.update(parent.read('srp-'+name+'.tsv').decode().splitlines())

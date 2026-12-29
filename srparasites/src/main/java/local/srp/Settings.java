@@ -1,11 +1,14 @@
 package local.srp;
 
+import java.util.List;
 import net.minecraftforge.common.ForgeConfigSpec;
 final class Settings {
     static final ForgeConfigSpec SPEC;
     static final ForgeConfigSpec.BooleanValue NATURAL,CUSTOM,GRIEF,CYSTS,INFECTION,EVOLUTION,INFESTATION,ADAPTATION,NODES,SCENTS,REINFORCEMENTS;
     static final ForgeConfigSpec.IntValue CAP,CYST_DELAY;
     static final ForgeConfigSpec.DoubleValue GAIN,TENDRIL_HEALTH;
+    static final ForgeConfigSpec.ConfigValue<List<? extends String>> STARTS,LOCKS,GAIN_DIMS,LOSS_DIMS;
+    static final ForgeConfigSpec.BooleanValue GAIN_WHITELIST,LOSS_WHITELIST,REQUIRE_PLAYER;
     static {
         var b=new ForgeConfigSpec.Builder();
         b.push("parasites");
@@ -24,6 +27,22 @@ final class Settings {
         INFESTATION=b.comment("Block spread also respects mobGriefing.").define("blockInfestation",true);
         SCENTS=b.define("scentWaves",true);
         NODES=b.define("nodeSpread",true);
+        b.pop();
+        b.push("evolutionRules");
+        STARTS=b.comment("New dimensions only. dimension;phase;points. * is the fallback.",
+            "Phase -2 disables evolution, -1 uses a signed starting debt. First exact match wins.")
+            .worldRestart().defineListAllowEmpty(List.of("dimensionStarts"),()->EvolutionRules.STARTS,EvolutionRules::validStart);
+        LOCKS=b.comment("Unlock natural spawns worldwide at dimension;phase;mob. Use registry names or SRP 1.9.21 IDs.",
+            "Draconite (309) is reserved. Changing the list does not revoke recorded unlocks.")
+            .worldRestart().defineListAllowEmpty(List.of("parasiteLocks"),()->EvolutionRules.LOCKS,EvolutionRules::validLock);
+        GAIN_DIMS=b.comment("Block ordinary gains here, or restrict gains to this list if inverted.")
+            .defineListAllowEmpty(List.of("gainDimensions"),List::of,EvolutionRules::dimension);
+        GAIN_WHITELIST=b.define("gainDimensionsInverted",false);
+        LOSS_DIMS=b.comment("Block ordinary losses here, or restrict losses to this list if inverted.")
+            .defineListAllowEmpty(List.of("lossDimensions"),List::of,EvolutionRules::dimension);
+        LOSS_WHITELIST=b.define("lossDimensionsInverted",false);
+        REQUIRE_PLAYER=b.comment("Ignore ordinary changes in dimensions without players.")
+            .define("requirePlayer",false);
         b.pop();SPEC=b.build();
     }
 }

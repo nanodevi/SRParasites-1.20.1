@@ -1,6 +1,7 @@
 package local.overlast;
 
-import java.io.*;
+import local.srp.SrpApi;
+
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.nbt.CompoundTag;
@@ -35,12 +36,6 @@ public final class Survival {
         "sim_bigspider",EntityType.SPIDER,"sim_bear",EntityType.POLAR_BEAR,"sim_cow",EntityType.COW,
         "sim_enderman",EntityType.ENDERMAN,"sim_horse",EntityType.HORSE,"sim_human",EntityType.ZOMBIE,
         "sim_pig",EntityType.PIG,"sim_sheep",EntityType.SHEEP,"sim_villager",EntityType.VILLAGER,"sim_wolf",EntityType.WOLF);
-    static final Map<String,String> families=new HashMap<>();
-    static {
-        try(var reader=new BufferedReader(new InputStreamReader(Survival.class.getResourceAsStream("/overlast-families.tsv")))){
-            reader.lines().forEach(line->{String[] a=line.split("\t");families.put(a[0],a[1]);});
-        }catch(IOException e){throw new UncheckedIOException(e);}
-    }
     static CompoundTag stats(Player p){
         var data=p.getPersistentData();
         if(!data.contains(ROOT,10)){
@@ -69,15 +64,20 @@ public final class Survival {
         if(Config.seasons.get())p.sendSystemMessage(d.info("login"));
         Sync.send(p);
     }
+    @SubscribeEvent public static void dimension(PlayerEvent.PlayerChangedDimensionEvent event){
+        if(event.getEntity() instanceof ServerPlayer p)Sync.send(p);
+    }
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent e){
-        if(e.isEndConquered()||!(e.getEntity() instanceof ServerPlayer p))return;
+        if(!(e.getEntity() instanceof ServerPlayer p))return;
+        if(e.isEndConquered()){Sync.send(p);return;}
         if(Config.sanity.get()){
             var data=stats(p);float sanity=data.getFloat("sanity");int phase=Srp.phase(p.serverLevel());
             if(sanity<=30&&phase>=3){
-                int delta=Srp.rate(phase)*20;
+                int delta=Srp.rate(phase,20);
                 p.sendSystemMessage(Component.translatable("message.lowsan.respawn1"));
-                p.sendSystemMessage(Component.translatable("message.lowsan.respawn2",delta));
-                Srp.change(p.serverLevel(),delta,false);
+                int before=Srp.points(p.serverLevel());
+                SrpApi.addPoints(p.serverLevel(),delta);
+                p.sendSystemMessage(Component.translatable("message.lowsan.respawn2",Srp.points(p.serverLevel())-before));
             }
             data.putFloat("sanity",sanity<=50?35:sanity>=80?80:50);
             buff(p,MobEffects.DAMAGE_RESISTANCE,100,4);buff(p,MobEffects.MOVEMENT_SPEED,600,1);
@@ -87,6 +87,7 @@ public final class Survival {
             give(p,"evil",p.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)?600:200,0);
             p.sendSystemMessage(Component.translatable("message.finalBattle.report5"));
         }
+        Sync.send(p);
     }
     @SubscribeEvent public static void wake(PlayerWakeUpEvent e){
         if(e.getEntity() instanceof ServerPlayer p&&!e.updateLevel()&&p.level().getDayTime()%24000<=1000)add(p,"sanity",33);
@@ -174,7 +175,7 @@ public final class Survival {
         }
         if(san>30)return;
         if(p.tickCount%1200==0&&phase>=3){
-            Srp.change(l,Srp.rate(phase)*20,false);
+            SrpApi.addPoints(l,Srp.rate(phase,20));
             buff(p,MobEffects.BLINDNESS,60,0);buff(p,MobEffects.NIGHT_VISION,400,0);
         }
         lowBuffs(p,Config.lowEffects.get(),-1);
@@ -279,7 +280,7 @@ public final class Survival {
         if(e.getEntity() instanceof ServerPlayer p&&p.hasEffect(effect("evil"))&&!p.hasEffect(effect("parasites_purify")))e.setAmount(e.getAmount()*.1f);
     }
     static int rank(Entity mob){
-        return switch(families.getOrDefault(Srp.id(mob),"")){
+        return switch(SrpApi.family(Srp.id(mob))){
             case "infected","crude","inborn","feral","head","hijacked" -> 1;
             case "primitive","deterrent","nexus" -> 2;
             case "adapted" -> 3;
@@ -298,7 +299,7 @@ public final class Survival {
         if(!(e.getEntity() instanceof ServerPlayer p)||!(src instanceof Mob)||!Config.courage.get())return;
         var t=stats(p);int r=rank(src);
         if(t.getFloat("courage")>=5&&r>0){
-            boolean gain=Set.of("crude","inborn","deterrent","nexus").contains(families.get(Srp.id(src)));
+            boolean gain=Set.of("crude","inborn","deterrent","nexus").contains(SrpApi.family(Srp.id(src)));
             add(p,"courage",gain?r:-r);
             e.setAmount(e.getAmount()*(r==1?.75f:r==2?.6f:r==3?.5f:.4f));
         }

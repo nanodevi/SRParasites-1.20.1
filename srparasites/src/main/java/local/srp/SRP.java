@@ -97,8 +97,12 @@ public final class SRP {
     }
     private void placements(SpawnPlacementRegisterEvent e){
         mobs.forEach((id,t)->e.register(t.get(),SpawnPlacements.Type.ON_GROUND,Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-            (type,level,reason,pos,random)->Progress.get(level.getLevel()).phase>=8
-               ?Monster.checkAnyLightMonsterSpawnRules(type,level,reason,pos,random)
-               :Monster.checkMonsterSpawnRules(type,level,reason,pos,random),SpawnPlacementRegisterEvent.Operation.REPLACE));
+            (type,level,reason,pos,random)->{
+                var s=level.getLevel();
+                if(reason==MobSpawnType.NATURAL&&!Ecology.naturalAllowed(s,id))return false;
+                return Progress.get(s).phase>=8
+                    ?Monster.checkAnyLightMonsterSpawnRules(type,level,reason,pos,random)
+                    :Monster.checkMonsterSpawnRules(type,level,reason,pos,random);
+            },SpawnPlacementRegisterEvent.Operation.REPLACE));
     }
 }

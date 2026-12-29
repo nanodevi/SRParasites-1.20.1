@@ -3,7 +3,7 @@ loaderVersion="[47,48)"
 license="All Rights Reserved"
 [[mods]]
 modId="srparasites"
-version="1.9.21.1201-alpha.2.2"
+version="1.9.21.1201-alpha.2.3"
 displayName="Scape and Run: Parasites • 1.20.1 Local Port"
 authors="Original mod by Dhanantry and the SRP team"
 description='''Unofficial local adaptation of SRP 1.9.21 for Minecraft 1.20.1. Work in progress.'''

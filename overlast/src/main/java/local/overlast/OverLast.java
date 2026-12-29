@@ -47,6 +47,7 @@ public final class OverLast {
 
     public OverLast(FMLJavaModLoadingContext context){
         var bus=context.getModEventBus();
+        bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event)->Srp.checkApi());
         context.registerConfig(ModConfig.Type.SERVER,Config.SERVER);
         context.registerConfig(ModConfig.Type.CLIENT,Config.CLIENT);
         for(String name:("red_leaves yellow_leaves orange_leaves blue_leaves brown_leaves blockpurifier winter_core summer_core "+

@@ -78,8 +78,11 @@ final class ValidationTendrils {
         if(!sent){
             if(p.tickCount<3||mc.screen!=null)return;
             var from=mc.player.getEyePosition();
-            var to=left.getBoundingBox().getCenter();
+            // Aim inside the exposed outer half, away from the parent's overlapping hitbox.
+            var to=left.getBoundingBox().getCenter().add(left.position().subtract(p.position())
+                .multiply(1,0,1).normalize().scale(.18));
             var ray=ProjectileUtil.getEntityHitResult(mc.player,from,to,new AABB(from,to).inflate(1),Entity::isPickable,16);
+            if(ray==null||ray.getEntity()!=left)note("Ray "+from+" -> "+to+" hit "+(ray==null?"nothing":ray.getEntity())+" expected "+left);
             check(ray!=null&&ray.getEntity()==left&&left.getId()==target+1&&right.getId()==target+2,
                 "client ray selects left tendril with server part ID");
             mc.gameMode.attack(mc.player,left);

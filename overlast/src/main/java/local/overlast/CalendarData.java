@@ -1,5 +1,7 @@
 package local.overlast;
 
+import local.srp.SrpApi;
+
 import java.util.*;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -98,7 +100,9 @@ public final class CalendarData extends SavedData {
         Device.jobs(l).run(l);
         if(l.players().isEmpty())return;
         var d=get(l);
-        if(l.getGameTime()%1200==0)Srp.change(l,Srp.rate(Srp.phase(l)),false);
+        // One settlement per occupied dimension, independent of the number of players.
+        if(l.getGameTime()%1200==0&&l.players().stream().anyMatch(p->!p.isSpectator()))
+            SrpApi.addPoints(l,Srp.rate(Srp.phase(l)));
         if(d.state==3&&d.battleLevel.equals(l.dimension().location().toString()))Battle.tick(l,d);
         if(l.dimension()!=Level.OVERWORLD)return;
         long time=l.getDayTime(),today=time/24000;

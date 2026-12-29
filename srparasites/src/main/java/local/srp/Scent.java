@@ -23,12 +23,18 @@ final class Scent {
         s.addFreshEntity(mark);
     }
     static void follow(ServerLevel s,net.minecraft.world.entity.LivingEntity target){
+        follow(s,target,bonus[Math.max(0,Progress.get(s).phase)]);
+    }
+    static void lure(ServerLevel s,Player target,int tier){
+        follow(s,target,Integer.parseInt(levels.get(tier)[1]));
+    }
+    private static void follow(ServerLevel s,net.minecraft.world.entity.LivingEntity target,int power){
         if(!Settings.SCENTS.get()||target instanceof Player pl&&(pl.isCreative()||pl.isSpectator()))return;
         var nearby=s.getEntitiesOfClass(Payload.class,target.getBoundingBox().inflate(64),a->a.id.equals("scent"));
         if(nearby.size()>=3||nearby.stream().anyMatch(x->x.getOwner()==target))return;
         var mark=SRP.aux.get("scent").get().create(s);
         mark.setOwner(target);mark.setPos(target.position());mark.setNoGravity(true);mark.setInvisible(true);
-        mark.power=bonus[Math.max(0,Progress.get(s).phase)];
+        mark.power=power;
         s.addFreshEntity(mark);
     }
     static void update(Payload scent,ServerLevel s){

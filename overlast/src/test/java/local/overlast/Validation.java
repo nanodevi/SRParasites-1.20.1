@@ -1,5 +1,7 @@
 package local.overlast;
 
+import local.srp.SrpApi;
+
 import java.nio.file.*;
 import java.util.*;
 import net.minecraft.client.*;
@@ -83,6 +85,7 @@ public class Validation {
             }
             if(!cleared&&tick>72){mc.gui.getChat().clearMessages(true);cleared=true;}
             if(!shot&&tick>121&&Client.draws>0&&Client.state!=null&&Client.state.phase()==3){
+                check(Client.state.points()==2345&&Client.state.nextThreshold()==20000,"HUD received server points and threshold");
                 shot=true;note("HUD renders="+Client.draws+" "+Client.state);
                 Screenshot.grab(mc.gameDirectory,"overlast.png",mc.getMainRenderTarget(),c->note("screenshot saved"));
             }
@@ -182,10 +185,11 @@ public class Validation {
         for(var pos:BlockPos.betweenClosed(at.offset(-11,-2,-11),at.offset(11,7,11)))
             l.setBlockAndUpdate(pos.immutable(),pos.getY()==188?Blocks.COBBLESTONE.defaultBlockState():Blocks.AIR.defaultBlockState());
         p.teleportTo(l,at.getX()+.5,189,at.getZ()+.5,0,7);p.setGameMode(GameType.CREATIVE);p.removeAllEffects();
-        Srp.change(l,2345-Srp.points(l),true);
-        check(Srp.phase(l)==3&&Srp.points(l)==2345&&Srp.rate(3)==4,"Alpha 2.2 bridge, phase 3, 2345 P, +4 P/min");
-        Srp.change(l,4,false);check(Srp.points(l)==2349,"natural gain goes through SRP");
-        Srp.change(l,-4,true);
+        l.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(2),"srpevolution setpoints 2345");
+        ValidationEvolution.run(l,p,d,reload);
+        check(Srp.phase(l)==3&&Srp.points(l)==2345&&Srp.rate(3)==4,"SRP API 1, phase 3, 2345 P, +4 P/min");
+        SrpApi.addPoints(l,4);check(Srp.points(l)==2349,"natural gain goes through SRP");
+        SrpApi.purifyPoints(l,4);
         recipes(l,p);
         var cmd=l.getServer().getCommands();cmd.performPrefixedCommand(p.createCommandSourceStack().withPermission(2),"ol setseason winter");
         check(d.season==1,"/ol setseason winter");
@@ -267,7 +271,7 @@ public class Validation {
         check(Srp.nodes(l).isEmpty(),"victory clears active biome nodes");
         for(int i=0;i<3800&&d.state==3;i++)Battle.tick(l,d);
         check(d.state==4&&Srp.points(l)==0,"victory and evolution reset");
-        Srp.change(l,100,false);check(Srp.points(l)==0,"victory locks evolution gains");
+        SrpApi.addPoints(l,100);check(Srp.points(l)==0,"victory locks evolution gains");
         d.set(2,3);d.wave=1;d.score=2;d.won=false;Battle.death(p);d.elapsed=29;Battle.tick(l,d);
         check(d.wave==6,"death and negative score trigger bad ending");
         for(int i=0;i<1500&&d.state==3;i++)Battle.tick(l,d);check(d.state==4,"bad ending completed");
@@ -290,7 +294,7 @@ public class Validation {
                 check(l.getBlockState(at.offset(-2,-2,0)).is(Blocks.DIRT),"queued full-height block purification");
                 battle(l,p,d);
                 d.set(2,3);d.wave=2;d.timer=1500;d.score=87;d.text=10;d.origin=at;d.elapsed=0;
-                Srp.change(l,2345-Srp.points(l),true);
+                l.getServer().getCommands().performPrefixedCommand(p.createCommandSourceStack().withPermission(2),"srpevolution setpoints 2345");
                 p.removeAllEffects();Survival.stats(p).putFloat("sanity",74);p.getPersistentData().putBoolean("OverLastFrozenFixture",true);
                 l.removeBlock(at,false);
                 done=true;note("PASS integrated Forge validation, reload="+reload);
