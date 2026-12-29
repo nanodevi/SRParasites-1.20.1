@@ -1,28 +1,27 @@
-# SRParasites · Minecraft 1.20.1 Forge
+# 寄生兽本体与 OverLast 扩展
 
-将 Scape and Run: Parasites 1.9.21 从 Minecraft 1.12.2 移植到 **Minecraft Java 1.20.1、Forge 47.4.16、Java 17**。当前版本为 Alpha 2.2。原作归 Dhanantry 与 SRP 团队所有，仓库用于私下协作，未附带公开分发授权。
+适用于 Minecraft Java 1.20.1、Forge 47.4.16、Java 17。**只玩本体时装第一个 JAR，玩 OverLast 时将两个 JAR 放进同一实例的 `mods`。** 两个工程的 `original/` 都保存着 1.12.2 原包，请勿装入 1.20.1。
 
-## 从这里开始
+| 工程 | 1.20.1 成品 | 玩家说明 | 开发与复测 |
+| --- | --- | --- | --- |
+| [SRParasites 本体](srparasites/) | [Alpha 2.2](srparasites/dist/SRParasites-1.20.1-1.9.21-port-alpha.jar) | [使用说明](srparasites/dist/使用说明.md) | [本体工程](srparasites/README.md) |
+| [OverLast 末世扩展](overlast/) | [Alpha 1](overlast/dist/OverLast-1.20.1-0.2.9B12-port-alpha.jar) | [生存与决战](overlast/dist/OverLast使用说明.md) | [扩展工程](overlast/README.md) |
 
-| 想做什么 | 入口 |
-| --- | --- |
-| 在游戏里试用 | [玩家说明](dist/使用说明.md) · [移植版 JAR](dist/SRParasites-1.20.1-1.9.21-port-alpha.jar) |
-| 了解当前功能和差异 | [项目交接](项目交接.md) · [两轮 Forge 回归](dist/Forge实测.txt) |
-| 选择开发任务 | [后续开发计划](后续开发计划.md) · [125 项实体核对表](实体开发核对表.csv) |
-| 阅读和修改实现 | [运行时代码](src/main/java/local/srp) · [集成测试](src/test/java/local/srp) · [转换和构建工具](buildtools) |
+## 文件放在哪里
 
-![适应长臂兽完整、断一侧和断两侧的对照](dist/触须实测.png)
+两个工程使用相同的目录结构。原包和反编译参考在 `original/`，Java 源码、资源和测试在 `src/`，各自的构建与发布脚本在 `buildtools/`。从 `dist/` 取成品、说明和实测记录。
 
-## 本地开发
+`build/` 中保留了各自的生成文件、日志和测试世界。清理构建目录前请先备份需要保留的存档和历史版本。旧日志中的路径记录的是当时的目录结构。
 
-首次提交保留了完整工作区，包括原包、参考代码、工具、生成文件、历史构建和两个自动测试存档。根目录 JAR 是 1.12.2 的参考输入。安装 1.20.1 版本请使用 `dist/` 下的 JAR。
+[shared/](shared/) 存放共用的 [本机环境配置](shared/env.py)、[Forge 环境准备脚本](shared/setup.py)、[测试客户端启动脚本](shared/launch.py) 和 [工具与映射](shared/tools/)。
 
-1. 在 Windows 上准备 Python、JDK 17 和 PCL 的 Minecraft 1.20.1、Forge 47.4.16 游戏库。先在 [env.py](buildtools/env.py) 核对 `mc`、`jdk` 和 `profile`。脚本中的路径来自初始开发机。
-2. 缺少目标 PCL 实例时，先核对 [setup.py](buildtools/setup.py) 的源版本和输出位置，再运行 `py buildtools/setup.py`。该步骤会在本机创建独立实例并准备编译依赖。
-3. 在仓库根目录运行 `py buildtools/build.py convert test check` 重新转换资源并检查编译。游戏内回归、打包和回退步骤见 [开发与复测](开发与复测.md)。
+## 从仓库根目录检查编译
 
-自动测试会修改 `build/client/saves/SRPValidation` 中的地形、实体和进化阶段。请保持测试目录与生存存档隔离。`publish.py` 会更新本机 PCL 实例中的同名模组。
+```powershell
+py srparasites/buildtools/build.py convert test check
+py overlast/buildtools/build.py test check
+```
 
-## 提交改动
+两条命令分别更新各自的编译输出，不会安装到 PCL。扩展构建读取 `srparasites/dist/` 中的本体 JAR。更换本体版本时，请一起核对扩展依赖和兼容性。
 
-建议先在核对表中找到对应注册名，核实原始行为，再修改 `src/` 或 `buildtools/convert.py`。生成目录会在下次构建时被覆盖。初始快照已跟踪构建结果和测试世界，提交前用 `git status --short` 查看变动，按文件暂存本次任务涉及的代码、测试和记录，避免带入个人路径或无关日志。
+本仓库仅供私下协作。原作与资源的权利归各自作者所有。

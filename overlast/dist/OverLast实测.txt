@@ -1,0 +1,134 @@
+OverLast 0.2.9B12 · 1.20.1 Forge 47.4.16 · 单人客户端与集成服务器
+仅在隔离测试世界运行。决战逐次调用计时逻辑加速，未进行 20 分钟实时生存战斗。
+SHA-256 OverLast-1.20.1-0.2.9B12-port-alpha.jar 872bbcce14151a840a2f89558c7690d42805df9ea39f0484deb4c47e15b4bcc9
+
+fresh.log
+[OVERLAST] srp.jar 36110ef29d5b177837ce30da8d2780b908ccd725df2b4e43eb96531967174930
+[OVERLAST] overlast.jar eef1386add64c04791e2317e087d534f7baebb5115d88cc4775354dea065aa5e
+[OVERLAST] Title screen, reload=false
+[OVERLAST] OK disposable validation world
+[OVERLAST] OK Alpha 2.2 bridge, phase 3, 2345 P, +4 P/min
+[OVERLAST] OK natural gain goes through SRP
+[OVERLAST] OK 19 recipes loaded by server
+[OVERLAST] OK refill matches converted lure metadata
+[OVERLAST] OK empty bottle + ingredients produces two doses
+[OVERLAST] OK drink +10 sanity and purify, durability 29
+[OVERLAST] OK refill preserves durability and partial doses
+[OVERLAST] OK empty bottle returned
+[OVERLAST] OK insufficient materials consume nothing
+[OVERLAST] OK three specimens craft core
+[OVERLAST] OK /ol setseason winter
+[OVERLAST] OK adapted melee consumes 3 courage and halves damage
+[OVERLAST] OK courage prevents lethal hit
+[OVERLAST] OK ancient drop event: chip and tier VI components
+[OVERLAST] OK food sanity from server configuration
+[OVERLAST] OK concentrated infection flask
+[OVERLAST] OK low sanity infection and strength IV
+[OVERLAST] OK winter blocks crop growth
+[OVERLAST] OK summer accelerates crop growth
+[OVERLAST] OK clock setting hides evolution
+[OVERLAST] OK off-hand dirty clock reveals evolution
+[OVERLAST] OK outdoor winter night cools player
+[OVERLAST] OK shelter and campfire rewarm player
+[OVERLAST] OK natural winter to spring boundary
+[OVERLAST] OK /overlast setseason autumn
+[OVERLAST] OK node detector sees SRP biome heart
+[OVERLAST] OK removed node disappears
+[OVERLAST] OK empty-hand purifier activates
+[OVERLAST] OK injection reaches assimilated cow
+[OVERLAST] OK restored living cow
+[OVERLAST] OK purification removes COTH
+[OVERLAST] OK 30 item/block models and names
+[OVERLAST] OK 36 potion forms with localized names
+[OVERLAST] OK ice spear renderer
+[OVERLAST] OK HUD key hides overlay
+[OVERLAST] OK HUD key restores overlay
+[OVERLAST] HUD renders=243 Sync[sanity=74.15001, courage=26.0, temp=50.0, phase=3, points=2345, season=4, flags=3, wave=0, clock=0]
+[OVERLAST] screenshot saved
+[OVERLAST] OK queued full-height block purification
+[OVERLAST] OK ordinary beacon cannot trigger battle
+[OVERLAST] OK valid core and 3x3 beacon base
+[OVERLAST] OK Forge beacon placement starts final battle
+[OVERLAST] OK opening radio and preparation period
+[OVERLAST] OK wave 1 spawns SRP mobs
+[OVERLAST] OK broken beacon pauses transmission
+[OVERLAST] OK repair resumes transmission
+[OVERLAST] OK passed wave boundary 1
+[OVERLAST] OK passed wave boundary 2
+[OVERLAST] OK passed wave boundary 3
+[OVERLAST] OK passed wave boundary 4
+[OVERLAST] OK complete countdown with 5 paused ticks: 25360
+[OVERLAST] OK victory clears active biome nodes
+[OVERLAST] OK victory and evolution reset
+[OVERLAST] OK victory locks evolution gains
+[OVERLAST] OK death and negative score trigger bad ending
+[OVERLAST] OK bad ending completed
+[OVERLAST] PASS integrated Forge validation, reload=false
+
+game.log
+[OVERLAST] srp.jar 36110ef29d5b177837ce30da8d2780b908ccd725df2b4e43eb96531967174930
+[OVERLAST] overlast.jar eef1386add64c04791e2317e087d534f7baebb5115d88cc4775354dea065aa5e
+[OVERLAST] Title screen, reload=true
+[OVERLAST] OK disposable validation world
+[OVERLAST] OK battle and score persisted
+[OVERLAST] OK SRP evolution persisted: 3/2345
+[OVERLAST] OK player stats persisted
+[OVERLAST] OK Alpha 2.2 bridge, phase 3, 2345 P, +4 P/min
+[OVERLAST] OK natural gain goes through SRP
+[OVERLAST] OK 19 recipes loaded by server
+[OVERLAST] OK refill matches converted lure metadata
+[OVERLAST] OK empty bottle + ingredients produces two doses
+[OVERLAST] OK drink +10 sanity and purify, durability 29
+[OVERLAST] OK refill preserves durability and partial doses
+[OVERLAST] OK empty bottle returned
+[OVERLAST] OK insufficient materials consume nothing
+[OVERLAST] OK three specimens craft core
+[OVERLAST] OK /ol setseason winter
+[OVERLAST] OK adapted melee consumes 3 courage and halves damage
+[OVERLAST] OK courage prevents lethal hit
+[OVERLAST] OK ancient drop event: chip and tier VI components
+[OVERLAST] OK food sanity from server configuration
+[OVERLAST] OK concentrated infection flask
+[OVERLAST] OK low sanity infection and strength IV
+[OVERLAST] OK winter blocks crop growth
+[OVERLAST] OK summer accelerates crop growth
+[OVERLAST] OK clock setting hides evolution
+[OVERLAST] OK off-hand dirty clock reveals evolution
+[OVERLAST] OK outdoor winter night cools player
+[OVERLAST] OK shelter and campfire rewarm player
+[OVERLAST] OK natural winter to spring boundary
+[OVERLAST] OK /overlast setseason autumn
+[OVERLAST] OK node detector sees SRP biome heart
+[OVERLAST] OK removed node disappears
+[OVERLAST] OK empty-hand purifier activates
+[OVERLAST] OK injection reaches assimilated cow
+[OVERLAST] OK restored living cow
+[OVERLAST] OK purification removes COTH
+[OVERLAST] OK 30 item/block models and names
+[OVERLAST] OK 36 potion forms with localized names
+[OVERLAST] OK ice spear renderer
+[OVERLAST] OK HUD key hides overlay
+[OVERLAST] OK HUD key restores overlay
+[OVERLAST] HUD renders=242 Sync[sanity=74.15001, courage=26.0, temp=50.0, phase=3, points=2345, season=4, flags=3, wave=0, clock=0]
+[OVERLAST] screenshot saved
+[OVERLAST] OK queued full-height block purification
+[OVERLAST] OK ordinary beacon cannot trigger battle
+[OVERLAST] OK valid core and 3x3 beacon base
+[OVERLAST] OK Forge beacon placement starts final battle
+[OVERLAST] OK opening radio and preparation period
+[OVERLAST] OK wave 1 spawns SRP mobs
+[OVERLAST] OK broken beacon pauses transmission
+[OVERLAST] OK repair resumes transmission
+[OVERLAST] OK passed wave boundary 1
+[OVERLAST] OK passed wave boundary 2
+[OVERLAST] OK passed wave boundary 3
+[OVERLAST] OK passed wave boundary 4
+[OVERLAST] OK complete countdown with 5 paused ticks: 25360
+[OVERLAST] OK victory clears active biome nodes
+[OVERLAST] OK victory and evolution reset
+[OVERLAST] OK victory locks evolution gains
+[OVERLAST] OK death and negative score trigger bad ending
+[OVERLAST] OK bad ending completed
+[OVERLAST] PASS integrated Forge validation, reload=true
+
+核对通过，正式包内 193 个条目与测试包逐项一致，已排除测试类。

@@ -1,5 +1,5 @@
 """Publish a local alpha only if it matches the validated classes and resources."""
-from env import *
+from project import *
 from collections import Counter
 import csv, datetime
 log=(work/'game.log').read_text('utf8',errors='replace')
@@ -18,7 +18,7 @@ for testfile in (work/'validation-fresh.log',work/'game.log'):
   assert marker in checklog,(testfile,marker)
  assert not any(tag in checklog for tag in ['[VALIDATE] FAILED','[VALIDATE] EMPTY','Health diff','Missing textures in model srparasites'])
 dist=base/'dist';dist.mkdir(exist_ok=True)
-release=work/'SRParasites-1.20.1-1.9.21-port-alpha.jar'
+release=work/srp_release.name
 with zipfile.ZipFile(release) as prod, zipfile.ZipFile(work/'test.jar') as test:
  assert prod.testzip()==None
  names=set(prod.namelist())
@@ -69,7 +69,9 @@ for target in [dist/release.name,installed]:
  staged=target.with_suffix('.jar.new')
  shutil.copyfile(release,staged);assert digest(staged)==digest(release)
  staged.replace(target);assert digest(target)==digest(release)
-shutil.copyfile(base/'buildtools/使用说明.md',dist/'使用说明.md')
+# Keep links local when the published dist folder is copied elsewhere.
+guide=(base/'buildtools/使用说明.md').read_bytes()
+(dist/'使用说明.md').write_bytes(guide.replace(b'](../dist/', b']('))
 shutil.copyfile(work/'生物核对表.csv',dist/'生物核对表.csv')
 shutil.copyfile(work/'client/screenshots/srp-1.20.1.png',dist/'游戏实测.png')
 shutil.copyfile(work/'client/screenshots/srp-tendrils.png',dist/'触须实测.png')

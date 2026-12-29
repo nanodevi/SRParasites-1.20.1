@@ -1,7 +1,10 @@
 from pathlib import Path
 import os, subprocess, json, hashlib, shutil, zipfile, re, sys
-base = Path(__file__).resolve().parents[1]
-os.chdir(base)
+shared = Path(__file__).resolve().parent
+root = shared.parent
+srp_base = root/'srparasites'
+addon_base = root/'overlast'
+srp_release = srp_base/'dist/SRParasites-1.20.1-1.9.21-port-alpha.jar'
 mc=Path(r'D:\file\game\PCL 正式版 2.12.8.2\.minecraft')
 libs=mc/'libraries'
 versions=mc/'versions'
@@ -10,10 +13,7 @@ game=versions/profile
 ver='1.20.1-47.4.16'
 jdk=Path.home()/'.jdks/ms-17.0.18/bin'
 java=jdk/'java.exe'
-tools=base/'_tools'
-work=base/'build'
-orig=base/'SRParasites-1.12.2v1.9.21.jar'
-ref=tools/'reference/com/dhanantry/scapeandrunparasites'
+tools=shared/'tools'
 fart=next((libs/'net/minecraftforge/ForgeAutoRenamingTool').rglob('*-all.jar'))
 mappings=tools/'names.tsrg'
 def read(p):return json.loads(p.read_text('utf-8-sig'))
@@ -30,5 +30,5 @@ def packages(j):
   if f.is_file():yield f
   else:print('Missing',f)
 def remap(inp,out,*opts):
- with (tools/(out.stem+'.log')).open('w') as log:
+ with out.with_suffix('.log').open('w') as log:
   run(java,'-Xmx4G','-jar',fart,'--input',inp,'--output',out,'--names',mappings,'--threads','8',*opts,stdout=log,stderr=subprocess.STDOUT)

@@ -30,7 +30,8 @@ assert digest(game/(profile+'.jar'))==digest(van)
 mp=libs/'de/oceanlabs/mcp/mcp_config/1.20.1-20230612.114412'
 client=libs/'net/minecraft/client/1.20.1-20230612.114412'
 forge=libs/'net/minecraftforge/forge'/ver
-run(java,'-cp',fart,'buildtools/Names.java',next(mp.glob('*merged.txt')),next(client.glob('*mappings.txt')),mappings)
+tools.mkdir(exist_ok=True)
+run(java,'-cp',fart,shared/'Names.java',next(mp.glob('*merged.txt')),next(client.glob('*mappings.txt')),mappings)
 with zipfile.ZipFile(tools/'srg.jar','w',zipfile.ZIP_DEFLATED) as z:
  seen=set()
  for f in [next(forge.glob('*client.jar')),next(forge.glob('*universal.jar')),next(client.glob('*srg.jar'))]:

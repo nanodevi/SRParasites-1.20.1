@@ -1,0 +1,5 @@
+/overlast/build/
+/overlast/original/reference/
+/overlast/buildtools/__pycache__/
+/srparasites/buildtools/__pycache__/
+/shared/__pycache__/

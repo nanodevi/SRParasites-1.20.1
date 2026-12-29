@@ -1,4 +1,4 @@
-from env import *
+from project import *
 from collections import Counter
 out=work/'generated'
 assets=out/'assets/srparasites'
